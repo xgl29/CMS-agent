@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS-agent · 故障诊断工作台</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topbar">
+      <a class="brand" href="#workbench" aria-label="返回诊断工作台">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>CMS-agent</strong><small>故障诊断工作台 · V4.1.1</small></span>
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#workbench" data-page="workbench">诊断工作台</a>
+        <a href="#equipment" data-page="equipment">设备库</a>
+        <a href="#fault" data-page="fault">诊断知识库</a>
+        <a href="#maintenance" data-page="maintenance">维保建议库</a>
+        <a href="#cases" data-page="cases">故障案例库</a>
+      </nav>
+      <div class="topstate"><span class="local-status"><i></i>本机离线</span><button id="quit" type="button" class="quiet" hidden>退出</button></div>
+    </div>
+  </header>
+  <main id="main" class="workspace" tabindex="-1"></main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog" class="dialog"></dialog>
+</body>
+</html>
