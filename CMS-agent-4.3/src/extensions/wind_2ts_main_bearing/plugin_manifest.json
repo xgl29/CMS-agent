@@ -1,0 +1,80 @@
+{
+  "plugin_id": "wind_2ts_main_bearing",
+  "display_name": "风电 2TS 分离式主轴承专用诊断扩展包",
+  "version": "1.0.0",
+  "compatible_cms_agent_version": ">=4.2.2",
+  "entry_point": "src.plugin_entry:Wind2TSMainBearingPlugin",
+  "supported_equipment_types": [
+    "wind_turbine_main_bearing_2ts",
+    "wind_turbine_main_bearing_2trb",
+    "low_speed_heavy_tapered_roller_bearing"
+  ],
+  "execution_modes": [
+    {
+      "mode": "extension_only",
+      "label": "扩展包专用算法",
+      "description": "使用超低速角域重采样(COT)、8通道波阵面滤除、循环相干(CSC)与二维工况分箱完整诊断"
+    },
+    {
+      "mode": "hybrid_with_native",
+      "label": "混合模式（扩展包 + 原生引擎）",
+      "description": "主轴承走扩展算法，同时比较 CMS-agent V4.3 原生测点或同源基线"
+    },
+    {
+      "mode": "native_fallback",
+      "label": "原生通用算法对照",
+      "description": "使用 CMS-agent 原生通用引擎进行基线对照分析"
+    }
+  ],
+  "default_preset": "configs/timken_2ts_8mw_d1500_d1350.json",
+  "transfer_template": "configs/generic_2trb_template.json",
+  "native_reference_template": 2,
+  "native_axis_map": {"axial": "A", "radial_vertical": "V", "radial_horizontal": "H", "radial_load_zone": "V"},
+  "chart_labels": {
+    "spatial_localization": "轴承通道与承载区定位",
+    "angular_envelope_csc": "角域包络阶次谱与循环相干"
+  },
+  "profile_editor": [
+    {"label": "轴承几何", "path": "bearings", "row_label": "label", "fields": [
+      {"key": "bore_d_mm", "label": "内径 d (mm)", "type": "number"},
+      {"key": "outer_D_mm", "label": "外径 D (mm)", "type": "number"},
+      {"key": "width_T_mm", "label": "宽度 T (mm)", "type": "number"},
+      {"key": "roller_count_Z", "label": "滚子数 Z", "type": "integer"},
+      {"key": "contact_angle_deg", "label": "接触角 α (°)", "type": "number"},
+      {"key": "pitch_diameter_mm", "label": "图纸节径 (mm)", "type": "number"},
+      {"key": "roller_diameter_mm", "label": "图纸滚子均径 (mm)", "type": "number"}
+    ]},
+    {"label": "装配与传动", "fields": [
+      {"key": "assembly_preload.negative_clearance_mm.0", "label": "游隙下限 (mm)", "type": "number"},
+      {"key": "assembly_preload.negative_clearance_mm.1", "label": "游隙上限 (mm)", "type": "number"},
+      {"key": "drivetrain_crosstalk.stage1_ring_teeth", "label": "齿轮箱一级齿圈齿数", "type": "integer"}
+    ]},
+    {"label": "同步通道拓扑", "path": "channel_topology", "row_label": "label", "fields": [
+      {"key": "channel_id", "label": "文件列名", "type": "text"},
+      {"key": "bearing_id", "label": "轴承标识", "type": "select", "choices_path": "bearings", "choice_key": "bearing_id"},
+      {"key": "clock_pos", "label": "钟点", "type": "integer", "min": 1, "max": 12},
+      {"key": "direction", "label": "方向", "type": "select", "choices": {
+        "radial_vertical": "垂直", "radial_horizontal": "水平", "axial": "轴向", "radial_load_zone": "径向承载区"
+      }},
+      {"key": "is_load_zone", "label": "承载区", "type": "boolean"}
+    ]}
+  ],
+  "input_contract": {
+    "min_channels": 2,
+    "recommended_channels": 8,
+    "requires_rpm_or_tacho": true,
+    "recommended_min_revolutions": 5.0,
+    "optional_scada_fields": [
+      "rpm",
+      "active_power_mw",
+      "wind_speed_ms",
+      "pitch_angle_deg",
+      "front_temp_c",
+      "rear_temp_c"
+    ],
+    "scada_labels": {
+      "rpm": "主轴平均转速 (rpm)", "active_power_mw": "有功功率 (MW)", "wind_speed_ms": "风速 (m/s)",
+      "pitch_angle_deg": "桨距角 (°)", "front_temp_c": "前轴承温度 (°C)", "rear_temp_c": "后轴承温度 (°C)"
+    }
+  }
+}

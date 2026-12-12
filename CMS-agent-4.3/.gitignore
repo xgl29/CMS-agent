@@ -1,0 +1,47 @@
+# Local Python and test state.
+/.venv/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Local workbench state, build outputs, and original field materials.
+/.workbench/
+/build/
+/dist/
+/reports/
+/实测案例/
+/验收记录.md
+/design/evidence/
+/design/工程台账与设备映射.xlsx
+/design/故障诊断Agent实施说明.docx
+*.log
+
+# Retain the shipped templates, knowledge-base seeds, and synthetic inputs.
+/data/*
+!/data/topology.json
+!/data/events.json
+!/data/demo_pump.npz
+!/data/demo_trend.csv
+!/data/equipment_kb/
+/data/equipment_kb/*
+!/data/equipment_kb/equipment_assets.json
+!/data/fault_hypothesis_kb/
+/data/fault_hypothesis_kb/*
+!/data/fault_hypothesis_kb/equipment_122_profiles.json
+!/data/fault_hypothesis_kb/hypotheses_catalog.json
+!/data/maintenance_kb/
+/data/maintenance_kb/*
+!/data/maintenance_kb/maintenance_recommendations_catalog.json
+!/data/workbench_demo/
+/data/workbench_demo/*
+!/data/workbench_demo/demo_26837Hz_A.csv
+!/data/workbench_demo/demo_26837Hz_H.csv
+!/data/workbench_demo/demo_26837Hz_V.csv
+!/data/workbench_demo/demo_hotfan_26641Hz-A.csv
+!/data/workbench_demo/demo_hotfan_26641Hz-H.csv
+!/data/workbench_demo/demo_hotfan_26641Hz-V.csv
+!/data/workbench_demo/演示_热风机温振趋势.xlsx
+!/data/workbench_demo/演示_温振趋势.xlsx

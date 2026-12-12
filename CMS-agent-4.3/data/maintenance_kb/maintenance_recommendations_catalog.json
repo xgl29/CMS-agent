@@ -1,0 +1,1160 @@
+{
+  "schema_version": "3.3.0",
+  "policy": "严格遵循 CMS_Agent_V3 零伪造概率 (%) 红线：按 PRIMARY_CANDIDATE / SECONDARY_CANDIDATE / WATCH_ITEM 证据分级输出在线复核、计划维保、备件工具与验收标准。",
+  "total_maintenance_entries": 26,
+  "total_family_guides": 6,
+  "entries": [
+    {
+      "maintenance_id": "MAINT_VFD_PWM_EM_HARMONIC",
+      "hypothesis_id": "HYP_VFD_PWM_EM_HARMONIC",
+      "name_zh": "变频器 PWM 载波开关激励 / 电机电磁槽谐波专项维保规程",
+      "category": "电气与电磁",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "班内/24小时内开展不停机电气与冷热态对比复核（无需盲目拆检轴承）",
+        "SECONDARY_CANDIDATE": "72小时内结合电气点检核查变频器载波参数与接地碳刷",
+        "WATCH_ITEM": "月度预防性电气巡检跟踪高频加速度基线"
+      },
+      "possibility_basis_guide": "高频加速度能量高度集中于 1~5 kHz 窄带载波（如 ~4 kHz 占比 >70%），伴随 50Hz 或变频 2f_e 等间距对称边带，且时域峭度低（Kurtosis < 2.5，呈连续正弦调制）、热平衡后振值随温升收敛。",
+      "online_inspection_actions": [
+        "查阅既有变频器运行记录，核对输出电频、载波设定和三相电流。",
+        "对照同工况冷热态高频加速度趋势与温度记录。"
+      ],
+      "scheduled_maintenance_actions": [
+        "由电气专业检查已隔离的轴接地碳刷、导电环、接地连接和线缆屏蔽。",
+        "由电气专业按检修规程复核已隔离的输出滤波器端子及接线状态。"
+      ],
+      "spare_parts_and_tools": [
+        "轴接地碳刷组件 / 导电纤维刷备件",
+        "电能质量分析仪、高频钳形电流表、轴电压测量探头",
+        "兆欧表（500V/1000V）与红外热像仪"
+      ],
+      "acceptance_criteria": "调整载波或完善轴接地后，电机负载端 1~5 kHz 窄带载波峰值下降 >= 40%，热平衡稳态高频加速度 RMS 稳定在历史基线 1.25 倍以内，且轴承包络谱无电蚀搓衣板谐波簇。",
+      "safety_and_redlines": "根据同轴全窗及选定频带峭度与独立电气证据区分调制来源，未经复核不得按窄带峰值拆换轴承。",
+      "maintenance_actions": [
+        {
+          "text": "查阅既有变频器运行记录，核对输出电频、载波设定和三相电流。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "对照同工况冷热态高频加速度趋势与温度记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "由电气专业检查已隔离的轴接地碳刷、导电环、接地连接和线缆屏蔽。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "由电气专业按检修规程复核已隔离的输出滤波器端子及接线状态。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_SCREW_ROTOR_MESH",
+      "hypothesis_id": "HYP_SCREW_ROTOR_MESH",
+      "name_zh": "螺杆机阴阳转子啮合激励 / 排气脉动与加卸载冲击维保规程",
+      "category": "螺杆压缩",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内结合加载/卸载切换工况复核主机排气压力、油温与啮合谐波幅值",
+        "SECONDARY_CANDIDATE": "周保窗口核查进气卸荷阀动作、油气分离器压差及冷却油路",
+        "WATCH_ITEM": "保持 10 分钟温振哨兵双台阶（P25卸载/P75加载）独立斜率跟踪"
+      },
+      "possibility_basis_guide": "中高频检出严格整数倍螺杆转子啮合基频（f_mesh = Z_1 * f_male，如 270.6 Hz 的 1X~20X 谐波梳），且 10 分钟温振趋势呈现显著的冷机热爬坡下降与热平衡加/卸载双台阶特征。",
+      "online_inspection_actions": [
+        "在防护完整和安全距离内，使用非接触声学设备对比加载与卸载时的听音特征。"
+      ],
+      "scheduled_maintenance_actions": [
+        "取样化验螺杆主机冷却润滑油粘度、酸值、含水量及金属磨粒（铁谱/光谱），必要时更换润滑油及油过滤器滤芯",
+        "拆检清洗进气卸荷阀、最小压力维持阀与断油止回阀，消除加/卸载切换时的气锤反冲与转子轴向窜动冲击",
+        "在大修周期内使用塞尺复核螺杆阴阳转子啮合齿间间隙及排气端轴向推力间隙（防止热膨胀后排气端面擦碰）"
+      ],
+      "spare_parts_and_tools": [
+        "螺杆空压机专用合成冷却油、油过滤器滤芯、油气分离芯",
+        "进气阀/最小压力阀维修包（密封圈、弹簧、止回阀片）",
+        "油品取样瓶、精密塞尺与千分表"
+      ],
+      "acceptance_criteria": "油路与气阀维保后，冷机启机高频尖峰持续时间缩短至 <= 20 分钟，热平衡加载态啮合谐波族（1X~12X）合成 RMS 无周环比抬头，加卸载切换无异常金属撞击声。",
+      "safety_and_redlines": "防误判红线：必须将冷机启机高油粘瞬态及卸载/加载正常台阶差与真正的主机转子干磨抱死区分开；只要温-振呈负相关收敛且热平衡温度稳定（<75°C），严禁盲目拆解螺杆主机。",
+      "maintenance_actions": [
+        {
+          "text": "在防护完整和安全距离内，使用非接触声学设备对比加载与卸载时的听音特征。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "取样化验螺杆主机冷却润滑油粘度、酸值、含水量及金属磨粒（铁谱/光谱），必要时更换润滑油及油过滤器滤芯",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "拆检清洗进气卸荷阀、最小压力维持阀与断油止回阀，消除加/卸载切换时的气锤反冲与转子轴向窜动冲击",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "在大修周期内使用塞尺复核螺杆阴阳转子啮合齿间间隙及排气端轴向推力间隙（防止热膨胀后排气端面擦碰）",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_GEAR_MESH_MODULATION",
+      "hypothesis_id": "HYP_GEAR_MESH_MODULATION",
+      "name_zh": "齿轮啮合磨损 / 内置增速齿轮谐波与边带调制维保规程",
+      "category": "齿轮传动",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内核对齿轮副齿数比、检查齿轮油油位油质与磁堵磨屑",
+        "SECONDARY_CANDIDATE": "下次计划停机窗口开观察孔检查齿面接触斑点与啮合侧隙",
+        "WATCH_ITEM": "按月对比同负载工况下齿轮啮合频率 GMF 及边带能量比"
+      },
+      "possibility_basis_guide": "中高频检出与主轴或从动轴严格按有理数齿数比锁相的高阶啮合谐波梳（如 422.12 Hz 1X~13X，与螺杆啮合族呈 39:25 锁相），且倒谱检出转频调制间隔（如 16.68 Hz）。",
+      "online_inspection_actions": [
+        "核对设备传动台账与图纸：确认内置增速齿轮箱主动轮/从动轮齿数（Z1/Z2）及理论啮合频率 GMF",
+        "对比 H（水平）/ A（轴向）/ V（垂直）三轴中高频啮合谐波幅值，判断是径向正齿轮还是斜齿轮轴向分力主导"
+      ],
+      "scheduled_maintenance_actions": [
+        "停机拆下齿轮箱磁性放油螺堵与回油滤网，检查是否存在片状剥落铁屑或异常铜屑（保持架磨损）",
+        "打开齿轮箱观察盖（或使用工业内窥镜）检查主/从动齿轮齿面是否有节线点蚀、胶合擦伤或偏载暗斑",
+        "使用压铅法或百分表复核齿轮副啮合侧隙与齿顶间隙，以及高速小齿轮轴推力轴承游隙"
+      ],
+      "spare_parts_and_tools": [
+        "工业内窥镜、磁性取样棒、压铅丝与百分表",
+        "齿轮箱观察盖密封垫片、指定粘度极压齿轮油与油滤芯"
+      ],
+      "acceptance_criteria": "磁堵无大于 0.5 mm 片状剥落物，齿面接触斑点沿齿高 >= 50%、沿齿长 >= 70%，同负载下 GMF 及其 ±1X 边带幅值稳定无递增。",
+      "safety_and_redlines": "斜齿轮副在正常带载下即存在一定 GMF 及其高次谐波；若边带不对称度低且无高峭度断齿冲击（Kurtosis < 3.5），以油品维护与趋势跟踪为主，勿盲目解体齿轮箱。",
+      "maintenance_actions": [
+        {
+          "text": "核对设备传动台账与图纸：确认内置增速齿轮箱主动轮/从动轮齿数（Z1/Z2）及理论啮合频率 GMF",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "对比 H（水平）/ A（轴向）/ V（垂直）三轴中高频啮合谐波幅值，判断是径向正齿轮还是斜齿轮轴向分力主导",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "停机拆下齿轮箱磁性放油螺堵与回油滤网，检查是否存在片状剥落铁屑或异常铜屑（保持架磨损）",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "打开齿轮箱观察盖（或使用工业内窥镜）检查主/从动齿轮齿面是否有节线点蚀、胶合擦伤或偏载暗斑",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "使用压铅法或百分表复核齿轮副啮合侧隙与齿顶间隙，以及高速小齿轮轴推力轴承游隙",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_MISALIGNMENT",
+      "hypothesis_id": "HYP_MISALIGNMENT",
+      "name_zh": "轴系不对中（联轴器平行/角度偏心或热膨胀顶轴）维保规程",
+      "category": "机械低频",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "计划停机窗口（7天内）使用激光对中仪复核冷/热态轴系对中与联轴器间隙",
+        "SECONDARY_CANDIDATE": "双周保窗口检查联轴器弹性体磨损并复测热态轴向振动比",
+        "WATCH_ITEM": "跟踪热平衡加载态轴向速度与轴向相对径向的幅值变化"
+      },
+      "possibility_basis_guide": "三轴速度中轴向占比显著偏高（A/max(V,H) >= 0.65，尤其在热平衡加载态轴向反超成为主导轴，如 2#低压热态加载 A/max(V,H)=1.45），或伴随温升发生机壳倾角微位移。",
+      "online_inspection_actions": [
+        "对照冷机与热稳态三轴幅值记录；同步条件已确认时，复核联轴器两侧轴向 1X/2X 幅值和相位。",
+        "在防护完整和安全距离内，使用红外热像仪对比联轴器护罩外表和两侧轴承座温度。"
+      ],
+      "scheduled_maintenance_actions": [
+        "停机拆开联轴器护罩，检查弹性体（梅花垫/柱销胶圈）是否老化开裂、膜片是否局部微裂纹，并核查两半联轴器轴向间距（DBSE）是否留足热膨胀余量",
+        "使用双激光对中仪进行精密找正：根据驱动电机与被驱动主机/泵体实际运行温差预留热膨胀补偿量（冷态预偏置），将角度偏差与平行偏差控制在 <= 0.05 mm",
+        "松开并重新按对角线力矩要求紧固电机底脚螺栓前，先用塞尺检查四个底脚是否存在 >0.05 mm 的软脚（Soft Foot）间隙并加减不锈钢垫片消除"
+      ],
+      "spare_parts_and_tools": [
+        "双激光轴系对中仪、精密不锈钢调整垫片组（0.05~2.0 mm）、塞尺与扭矩扳手",
+        "同型号联轴器弹性体 / 膜片组件备件"
+      ],
+      "acceptance_criteria": "激光对中平行与角度偏差均 <= 0.05 mm（0.05 mm/100 mm），软脚间隙 <= 0.05 mm；复机热平衡满载运行后轴向速度比 A/max(V,H) 回落至 < 0.55，轴向速度 RMS 下降 >= 35%。",
+      "safety_and_redlines": "对于冷态轴向比低（<0.5）而热态加载轴向比高（>1.0）的设备，严禁只按冷态零偏差找正，必须计入电机与主机/泵体热膨胀高差或核查轴向推力传递（如泵叶轮水力推力/斜齿轮推力）。",
+      "maintenance_actions": [
+        {
+          "text": "对照冷机与热稳态三轴幅值记录；同步条件已确认时，复核联轴器两侧轴向 1X/2X 幅值和相位。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "在防护完整和安全距离内，使用红外热像仪对比联轴器护罩外表和两侧轴承座温度。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "停机拆开联轴器护罩，检查弹性体（梅花垫/柱销胶圈）是否老化开裂、膜片是否局部微裂纹，并核查两半联轴器轴向间距（DBSE）是否留足热膨胀余量",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "使用双激光对中仪进行精密找正：根据驱动电机与被驱动主机/泵体实际运行温差预留热膨胀补偿量（冷态预偏置），将角度偏差与平行偏差控制在 <= 0.05 mm",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "松开并重新按对角线力矩要求紧固电机底脚螺栓前，先用塞尺检查四个底脚是否存在 >0.05 mm 的软脚（Soft Foot）间隙并加减不锈钢垫片消除",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_UNBALANCE_1X",
+      "hypothesis_id": "HYP_UNBALANCE_1X",
+      "name_zh": "转子质量不平衡（1X 径向主导）维保规程",
+      "category": "机械低频",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "72小时内安排停机叶轮清灰/结垢检查与现场动平衡校正",
+        "SECONDARY_CANDIDATE": "周保窗口停机清理转子异物并复核配重块紧固状态",
+        "WATCH_ITEM": "日常点检跟踪 1X 径向速度幅值随转速/负荷的变化"
+      },
+      "possibility_basis_guide": "10~1000 Hz 速度谱由已锁定的 1X 转频单峰绝对主导（能量占比 >= 60%），且径向（H/V）幅值显著大于轴向（A/max(V,H) < 0.5）。",
+      "online_inspection_actions": [
+        "读取运行转速记录，或在护罩外有现成安全光路时使用非接触式激光转速复核。",
+        "对比固定测点的同工况 1X 幅值；已核实同步时复核相位记录。"
+      ],
+      "scheduled_maintenance_actions": [
+        "隔离后检查叶轮表面的积灰、结垢、磨损和既有平衡块。",
+        "经独立复核并批准平衡方案后，在能量隔离状态下按厂家规程处理配重。"
+      ],
+      "spare_parts_and_tools": [
+        "便携式双通道现场动平衡仪（含光电转速传感器与反光贴纸）",
+        "精密电子秤、不锈钢平衡配重块、清理铲刀与清洗剂"
+      ],
+      "acceptance_criteria": "动平衡符合 ISO 1940 G2.5（或 G6.3）等级要求，复机满转速下 H/V 向 1X 速度有效值回落至 <= 2.8 mm/s。",
+      "safety_and_redlines": "独立复核并排除积灰、基础松动和结构放大前，避免以现场配重代替原因验证。",
+      "maintenance_actions": [
+        {
+          "text": "读取运行转速记录，或在护罩外有现成安全光路时使用非接触式激光转速复核。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "对比固定测点的同工况 1X 幅值；已核实同步时复核相位记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "隔离后检查叶轮表面的积灰、结垢、磨损和既有平衡块。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "经独立复核并批准平衡方案后，在能量隔离状态下按厂家规程处理配重。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_LOOSENESS_SOFTFOOT",
+      "hypothesis_id": "HYP_LOOSENESS_SOFTFOOT",
+      "name_zh": "机械松动 / 电机底脚软脚 / 轴承座配合松动维保规程",
+      "category": "机械低频",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内巡检并复紧地脚螺栓、台板焊缝与轴承座压盖",
+        "SECONDARY_CANDIDATE": "周保窗口停机检查底脚垫片与软脚间隙",
+        "WATCH_ITEM": "月度巡检抽查地脚螺栓防松标记线是否错位"
+      },
+      "possibility_basis_guide": "垂直向与水平向各向异性显著（V/H >= 2.0 或高次谐波 2X/3X/0.5X 丰富），提示底脚刚度不均或配合间隙偏大。",
+      "online_inspection_actions": [
+        "对比既有固定测点与基础监测记录中的振动幅值和方向差异。",
+        "在防护完整和安全距离内，目视复核可见地脚防松线、灌浆层和基础表面的状态。"
+      ],
+      "scheduled_maintenance_actions": [
+        "按规定扭矩用定扭扳手对称复紧电机及主机地脚螺栓、轴承座端盖螺栓，更换失效的弹簧垫圈或双螺母防松",
+        "若检出电机软脚，测量各脚悬空量并使用整张不锈钢垫片（禁止超过 3 层碎垫片叠加）垫实"
+      ],
+      "spare_parts_and_tools": [
+        "定扭矩扳手、塞尺、百分表（磁力表座）、整套不锈钢标准垫片"
+      ],
+      "acceptance_criteria": "底脚上下振动传递差 <= 15%，V/H 垂平比回归 0.6~1.6 合理区间，2X/3X 谐波能量占比显著下降。",
+      "safety_and_redlines": "单点振动不能定位软脚。先比对基础及相邻固定测点；涉及接触、测隙或紧固的，按计划停机隔离后复核。",
+      "maintenance_actions": [
+        {
+          "text": "对比既有固定测点与基础监测记录中的振动幅值和方向差异。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "在防护完整和安全距离内，目视复核可见地脚防松线、灌浆层和基础表面的状态。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "按规定扭矩用定扭扳手对称复紧电机及主机地脚螺栓、轴承座端盖螺栓，更换失效的弹簧垫圈或双螺母防松",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "若检出电机软脚，测量各脚悬空量并使用整张不锈钢垫片（禁止超过 3 层碎垫片叠加）垫实",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_STRUCTURAL_RESONANCE",
+      "hypothesis_id": "HYP_STRUCTURAL_RESONANCE",
+      "name_zh": "机座/基础/管路结构共振放大维保规程",
+      "category": "结构动力学",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "72小时内结合启停机变转速过程或微调变频转速（±2 Hz）验证共振放大",
+        "SECONDARY_CANDIDATE": "计划停机窗口执行力锤敲击模态测试与支架刚度加固",
+        "WATCH_ITEM": "关注工作转速附近振值对微小转速波动的敏感度"
+      },
+      "possibility_basis_guide": "特定单一方向（H 或 V）在工作转频或载波频率处幅值异常放大，而相邻方向幅值平缓，相位接近 90° 或对转速微调极其敏感。",
+      "online_inspection_actions": [
+        "复核既有升降速记录中的主导峰幅值和频率变化，对比结构两侧固定测点。",
+        "在防护完整和安全距离内，目视观察管路支架、膨胀节与公共底座的振动变化。"
+      ],
+      "scheduled_maintenance_actions": [
+        "检查机座、地脚、支架与刚度薄弱部位；有独立验证与批准方案后再加固。"
+      ],
+      "spare_parts_and_tools": [
+        "力锤模态测试套件（或利用启停机 Coast-down 伯德图采集）、加强筋板与减振支吊架"
+      ],
+      "acceptance_criteria": "工作转速避开结构固有频率 ±15% 以上，主导共振峰幅值下降 >= 50%。",
+      "safety_and_redlines": "未排除结构共振放大前，反复做现场动平衡往往收效甚微且配重敏感度极不稳定。",
+      "maintenance_actions": [
+        {
+          "text": "复核既有升降速记录中的主导峰幅值和频率变化，对比结构两侧固定测点。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "在防护完整和安全距离内，目视观察管路支架、膨胀节与公共底座的振动变化。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "检查机座、地脚、支架与刚度薄弱部位；有独立验证与批准方案后再加固。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BEARING_EARLY_LUBE_RUB",
+      "hypothesis_id": "HYP_BEARING_EARLY_LUBE_RUB",
+      "name_zh": "轴承早期润滑不良 / 周期性轻微动静碰摩维保规程",
+      "category": "轴承与摩擦",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "24小时内现场定量补脂并听诊轴承高频摩擦声，72小时内复测超高频峭度",
+        "SECONDARY_CANDIDATE": "周保窗口检查迷宫密封/防尘盖间隙及油脂牌号兼容性",
+        "WATCH_ITEM": "跟踪 5~10 kHz 超高频局部峭度与轴承座净温升 ΔT"
+      },
+      "possibility_basis_guide": "5~10 kHz 超高频局部峭度骤升（>= 5.0）且包络主峰与轴 1X 转频严格同步，反映转子每转一周发生一次局部油膜破裂或防尘盖/密封轻微擦碰。",
+      "online_inspection_actions": [
+        "核对轴承润滑台账，复核最近作业记录、轴承座红外温度与高频振动趋势。",
+        "在防护完整和安全距离内，用非接触声学设备记录有无周期性摩擦声音。"
+      ],
+      "scheduled_maintenance_actions": [
+        "停机拆开端盖排脂孔清理陈旧硬化油脂，若存在不同基稠化剂油脂混用（如锂基与聚脲基混用）须彻底清洗换脂",
+        "调整迷宫密封/挡油环同心度与轴向间隙，消除动静件局部擦碰"
+      ],
+      "spare_parts_and_tools": [
+        "定量注脂枪、指定牌号电机轴承高温润滑脂（如 Mobil Polyrex EM 或同级）、超声波测听仪"
+      ],
+      "acceptance_criteria": "定量补脂稳定 2 小时后，5~10 kHz 超高频局部峭度回落至 < 4.0，轴承座温升无异常冲高。",
+      "safety_and_redlines": "严禁一次性过量注脂（油脂填充量超过轴承腔 1/2~2/3 会导致搅拌发热使温度骤升 10~15°C）。",
+      "maintenance_actions": [
+        {
+          "text": "核对轴承润滑台账，复核最近作业记录、轴承座红外温度与高频振动趋势。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "在防护完整和安全距离内，用非接触声学设备记录有无周期性摩擦声音。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "停机拆开端盖排脂孔清理陈旧硬化油脂，若存在不同基稠化剂油脂混用（如锂基与聚脲基混用）须彻底清洗换脂",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "调整迷宫密封/挡油环同心度与轴向间隙，消除动静件局部擦碰",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BEARING_SPALLING_ASYNC",
+      "hypothesis_id": "HYP_BEARING_SPALLING_ASYNC",
+      "name_zh": "滚动轴承早期/中期局部剥落（非同步冲击）维保规程",
+      "category": "轴承与摩擦",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "24小时内补齐轴承型号转入 L2 算子 03 精诊，准备好同型号备件并在最近停机窗口更换",
+        "SECONDARY_CANDIDATE": "72小时内加密高频波形采集至每日 1 次，跟踪冲击倍频与边带扩展",
+        "WATCH_ITEM": "每周复核包络谱非同步主峰信噪比与时域峭度"
+      },
+      "possibility_basis_guide": "在避开电磁污染带并屏蔽 50Hz 及变频 2f_e 谐波后，干净高频共振带包络谱检出显著非转频整数倍冲击族（SNR >= 12 dB 且带内/全频峭度通过冲击门控）。",
+      "online_inspection_actions": [
+        "核对资产与厂家台账中的轴承型号、转速记录和滚动体特征阶次。",
+        "对比轴承座红外温度、高频加速度和低频速度趋势，记录异常组合变化。"
+      ],
+      "scheduled_maintenance_actions": [
+        "领用原厂正品同型号轴承（注意游隙等级如 C3 及绝缘涂层要求），采用电磁感应加热器（110°C）热装更换故障轴承",
+        "对拆下的旧轴承剖解拍照（记录外圈承载区/内圈滚道剥落坑间距与电蚀痕迹），录入 EAM 工单回执闭环"
+      ],
+      "spare_parts_and_tools": [
+        "同型号滚动轴承备件（核对 C3 游隙/VL0241 绝缘后缀）、轴承感应加热器、液压拉马、内径千分尺"
+      ],
+      "acceptance_criteria": "更换轴承后高频加速度 RMS 降至 <= 3.5 m/s²，包络谱中非同步故障特征频族（BPFO/BPFI/BSF）完全消失，峭度回归 ~3.0。",
+      "safety_and_redlines": "未核实轴承型号前严禁硬猜内圈/外圈/滚动体；且必须先确认已通过峭度硬门控与变频 2f_e 电磁屏蔽，防止误拆健康轴承。",
+      "maintenance_actions": [
+        {
+          "text": "核对资产与厂家台账中的轴承型号、转速记录和滚动体特征阶次。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "对比轴承座红外温度、高频加速度和低频速度趋势，记录异常组合变化。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "领用原厂正品同型号轴承（注意游隙等级如 C3 及绝缘涂层要求），采用电磁感应加热器（110°C）热装更换故障轴承",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        },
+        {
+          "text": "对拆下的旧轴承剖解拍照（记录外圈承载区/内圈滚道剥落坑间距与电蚀痕迹），录入 EAM 工单回执闭环",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BELT_SLIP_ECCENTRIC",
+      "hypothesis_id": "HYP_BELT_SLIP_ECCENTRIC",
+      "name_zh": "皮带轮偏心 / 皮带张紧异常 / 滑差双轴转频并存维保规程",
+      "category": "传动系统",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 皮带轮偏心 / 皮带张紧异常 / 滑差双轴转频并存维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "在护罩完整时，复核既有主从动转速记录、轮径台账及固定测点同工况波形。"
+      ],
+      "scheduled_maintenance_actions": [
+        "使用张力计复核皮带张紧力、激光皮带轮对中仪校准两轮端面共面度，检查皮带磨损及槽底接触情况。"
+      ],
+      "spare_parts_and_tools": [
+        "皮带张力计",
+        "激光皮带轮对中仪",
+        "同组配对 V 带/同步带备件"
+      ],
+      "acceptance_criteria": "主从动轴转频滑差率稳定在额定范围，皮带拍频与 2X 皮带频率幅值下降 >= 40%。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "在护罩完整时，复核既有主从动转速记录、轮径台账及固定测点同工况波形。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "使用张力计复核皮带张紧力、激光皮带轮对中仪校准两轮端面共面度，检查皮带磨损及槽底接触情况。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_MOTOR_AIRGAP_ECCENTRICITY",
+      "hypothesis_id": "HYP_MOTOR_AIRGAP_ECCENTRICITY",
+      "name_zh": "电机定转子气隙偏心 / 转子断条电磁异常维保规程",
+      "category": "电气与电磁",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 电机定转子气隙偏心 / 转子断条电磁异常维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "由电气专业查阅既有电机电流记录，复核与供电电频相符的电流边带。"
+      ],
+      "scheduled_maintenance_actions": [
+        "由电气专业在完成能量隔离后按厂家规程测量气隙与检查安装状态。"
+      ],
+      "spare_parts_and_tools": [
+        "电能质量/MCSA 分析仪",
+        "长塞尺",
+        "绝缘电阻测试仪"
+      ],
+      "acceptance_criteria": "2f_e 电磁峰及极通过边带显著下降，四象限气隙偏差 <= 8%。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "由电气专业查阅既有电机电流记录，复核与供电电频相符的电流边带。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "由电气专业在完成能量隔离后按厂家规程测量气隙与检查安装状态。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_AERO_STALL_BPF",
+      "hypothesis_id": "HYP_AERO_STALL_BPF",
+      "name_zh": "风机气动脉动 / 旋转失速 / 叶片通过频率（BPF）激励维保规程",
+      "category": "流体与气动",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 风机气动脉动 / 旋转失速 / 叶片通过频率（BPF）激励维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "对照既有风门开度、压差、流量及叶频记录，核查是否与机组工况同步变化。"
+      ],
+      "scheduled_maintenance_actions": [
+        "检查风道、滤网、叶轮及导叶，依据已核实的工况证据按厂家规程清洁或调整。"
+      ],
+      "spare_parts_and_tools": [
+        "微压差计",
+        "风速仪",
+        "导叶连杆调节工具"
+      ],
+      "acceptance_criteria": "避开失速工况区，BPF 及其谐波两侧宽带气动底噪下降 >= 35%。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "对照既有风门开度、压差、流量及叶频记录，核查是否与机组工况同步变化。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "检查风道、滤网、叶轮及导叶，依据已核实的工况证据按厂家规程清洁或调整。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_CAVITATION_HYDRAULIC",
+      "hypothesis_id": "HYP_CAVITATION_HYDRAULIC",
+      "name_zh": "泵类气蚀 / 液力脉动 / 叶轮流道堵塞维保规程",
+      "category": "流体与气动",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 泵类气蚀 / 液力脉动 / 叶轮流道堵塞维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "读取已有进口压力、过滤器压差、吸入液位记录及可用汽蚀余量台账，复核同工况趋势。"
+      ],
+      "scheduled_maintenance_actions": [
+        "确认管路完成隔离、泄压后，检查进口过滤器及叶轮流道有无堵塞。"
+      ],
+      "spare_parts_and_tools": [
+        "进出口压力表",
+        "真空表",
+        "进口滤网备件"
+      ],
+      "acceptance_criteria": "2~10 kHz 宽带随机气蚀冲击底噪消失，出口压力表指针无剧烈抖动。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "读取已有进口压力、过滤器压差、吸入液位记录及可用汽蚀余量台账，复核同工况趋势。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "确认管路完成隔离、泄压后，检查进口过滤器及叶轮流道有无堵塞。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_KILN_MILL_LOW_SPEED_IMPACT",
+      "hypothesis_id": "HYP_KILN_MILL_LOW_SPEED_IMPACT",
+      "name_zh": "低速重载窑/磨机大小齿轮啮合冲击与托轮/衬板异常维保规程",
+      "category": "低速重载",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 低速重载窑/磨机大小齿轮啮合冲击与托轮/衬板异常维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "复核既有低速轴转速、润滑运行参数、固定监测点波形和红外温度记录。"
+      ],
+      "scheduled_maintenance_actions": [
+        "复测大小齿圈顶隙与轴向窜动、检查喷雾润滑脂膜覆盖度及磨机内衬板螺栓松动情况。"
+      ],
+      "spare_parts_and_tools": [
+        "红外测温枪",
+        "塞尺",
+        "重型开式齿轮喷雾润滑脂"
+      ],
+      "acceptance_criteria": "啮合冲击峰值与峭度回落，齿面油膜均匀无干磨亮斑。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "复核既有低速轴转速、润滑运行参数、固定监测点波形和红外温度记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "复测大小齿圈顶隙与轴向窜动、检查喷雾润滑脂膜覆盖度及磨机内衬板螺栓松动情况。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_RECIP_VALVE_IMPACT",
+      "hypothesis_id": "HYP_RECIP_VALVE_IMPACT",
+      "name_zh": "往复机气阀/液阀启闭冲击与连杆/十字头间隙异常维保规程",
+      "category": "往复冲击",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 往复机气阀/液阀启闭冲击与连杆/十字头间隙异常维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "对比各缸温度记录和对应曲轴相位下的固定测点包络波形。"
+      ],
+      "scheduled_maintenance_actions": [
+        "气路或液路完成隔离与泄压后，依据独立复核检查异常缸阀片、弹簧及十字头。"
+      ],
+      "spare_parts_and_tools": [
+        "气阀总成/阀片弹簧维修包",
+        "塞尺",
+        "红外热像仪"
+      ],
+      "acceptance_criteria": "各阀室温度均衡（温差 <= 8°C），特定曲轴转角相位处的异常冲击尖峰消除。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "对比各缸温度记录和对应曲轴相位下的固定测点包络波形。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "气路或液路完成隔离与泄压后，依据独立复核检查异常缸阀片、弹簧及十字头。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_MULTI_DRIVE_LOAD_IMBALANCE",
+      "hypothesis_id": "HYP_MULTI_DRIVE_LOAD_IMBALANCE",
+      "name_zh": "多电机/双驱协同机组功率分配不均与机械耦合拍振维保规程",
+      "category": "多驱协同",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 多电机/双驱协同机组功率分配不均与机械耦合拍振维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "对比两台驱动的既有转矩、电流、转速和编码器反馈记录。"
+      ],
+      "scheduled_maintenance_actions": [],
+      "spare_parts_and_tools": [
+        "双通道钳形功率计",
+        "变频器调试软件"
+      ],
+      "acceptance_criteria": "双驱电机电流/转矩不平衡度 <= 5%，差频拍振消失。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "对比两台驱动的既有转矩、电流、转速和编码器反馈记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_EXTERNAL_TRANSMISSION",
+      "hypothesis_id": "HYP_EXTERNAL_TRANSMISSION",
+      "name_zh": "邻机或共用基础外部振源传入维保规程",
+      "category": "外部干扰",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 邻机或共用基础外部振源传入维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "对比本机既有背景频谱、邻机运行台账和共用结构的固定测点波形。"
+      ],
+      "scheduled_maintenance_actions": [
+        "隔离后在结构工况一致时检查本机隔振部件与连接传递路径。"
+      ],
+      "spare_parts_and_tools": [
+        "双通道相干分析仪",
+        "橡胶/弹簧隔振垫备件"
+      ],
+      "acceptance_criteria": "隔离外部振源传递路径后，停机本底振动 RMS <= 0.3 mm/s。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "对比本机既有背景频谱、邻机运行台账和共用结构的固定测点波形。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "隔离后在结构工况一致时检查本机隔振部件与连接传递路径。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_COOLING_OR_ELECTRICAL_THERMAL",
+      "hypothesis_id": "HYP_COOLING_OR_ELECTRICAL_THERMAL",
+      "name_zh": "散热冷却受阻 / 润滑油路温升 / 电气过载（纯热异常 Q4）维保规程",
+      "category": "热工与电气",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 散热冷却受阻 / 润滑油路温升 / 电气过载（纯热异常 Q4）维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "对照既有冷却温差、轴承座及机壳红外温度、三相电流与运行负载记录。"
+      ],
+      "scheduled_maintenance_actions": [
+        "隔离后核查散热筋片、风罩滤网和冷却通道，根据实际堵塞情况清理。"
+      ],
+      "spare_parts_and_tools": [
+        "红外热像仪",
+        "钳形电流表",
+        "高压吹尘枪",
+        "冷却器清洗剂"
+      ],
+      "acceptance_criteria": "净温升 ΔT 回落至 <= 35°C（绝对温度 <= 70°C），冷却风道通畅。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "对照既有冷却温差、轴承座及机壳红外温度、三相电流与运行负载记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "隔离后核查散热筋片、风罩滤网和冷却通道，根据实际堵塞情况清理。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_SINGLE_MOTOR_TEMPLATE_GAP",
+      "hypothesis_id": "HYP_SINGLE_MOTOR_TEMPLATE_GAP",
+      "name_zh": "单电机残缺模板风险（缺失负载侧测点拓扑）治理规程",
+      "category": "模板与数据治理",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 单电机残缺模板风险（缺失负载侧测点拓扑）治理规程 候选证据链。",
+      "online_inspection_actions": [
+        "核对 CMS 与 EAM 台账中的实际负载设备类型、传动拓扑及已有测点记录。"
+      ],
+      "scheduled_maintenance_actions": [],
+      "spare_parts_and_tools": [
+        "手持式巡检数采仪",
+        "台账映射核对表"
+      ],
+      "acceptance_criteria": "完成 topology.json 测点映射核对并将 enabled 置为 True。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "核对 CMS 与 EAM 台账中的实际负载设备类型、传动拓扑及已有测点记录。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_TEMPLATE_BORROWING_MISMATCH",
+      "hypothesis_id": "HYP_TEMPLATE_BORROWING_MISMATCH",
+      "name_zh": "现场模板借用不匹配风险（禁止直接套用模板物理机理）治理规程",
+      "category": "模板与数据治理",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 现场模板借用不匹配风险（禁止直接套用模板物理机理）治理规程 候选证据链。",
+      "online_inspection_actions": [
+        "核对本机铭牌、设备台账、转速记录和真实结构，复核当前画像适用性。"
+      ],
+      "scheduled_maintenance_actions": [],
+      "spare_parts_and_tools": [
+        "现场测点铭牌核对单",
+        "激光测速仪"
+      ],
+      "acceptance_criteria": "消除借用模板张冠李戴风险，建立专属设备画像。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "核对本机铭牌、设备台账、转速记录和真实结构，复核当前画像适用性。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_DATA_TIMEBASE_UNIT_CORRUPTION",
+      "hypothesis_id": "HYP_DATA_TIMEBASE_UNIT_CORRUPTION",
+      "name_zh": "采集导出时基漂移或量纲缺失（数据质量前置拦截）治理规程",
+      "category": "模板与数据治理",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 采集导出时基漂移或量纲缺失（数据质量前置拦截）治理规程 候选证据链。",
+      "online_inspection_actions": [
+        "核查原始 CSV 数据中的时基、量纲和列数，与厂家采集配置记录对照。"
+      ],
+      "scheduled_maintenance_actions": [],
+      "spare_parts_and_tools": [
+        "CMS 导出脚本 Schema 校验工单"
+      ],
+      "acceptance_criteria": "导出 CSV 表头与数据列数严格一致、显式声明 m/s² 单位且时基漂移 < 0.2%。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "核查原始 CSV 数据中的时基、量纲和列数，与厂家采集配置记录对照。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_MAGNETIC_COUPLING_SLIP",
+      "hypothesis_id": "HYP_MAGNETIC_COUPLING_SLIP",
+      "name_zh": "磁力耦合器/液力耦合器退磁滑差或隔离套擦碰维保规程",
+      "category": "传动系统",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "48小时内开展现场专项复核与在线点检",
+        "SECONDARY_CANDIDATE": "周保/计划停机窗口排查处置",
+        "WATCH_ITEM": "纳入日常点检与 10 分钟温振趋势跟踪"
+      },
+      "possibility_basis_guide": "由 Layer 1 联合规则与 122 类设备画像匹配触发 磁力耦合器/液力耦合器退磁滑差或隔离套擦碰维保规程 候选证据链。",
+      "online_inspection_actions": [
+        "读取输入轴与输出轴既有转速记录，核对传动台账和滑差参考范围。"
+      ],
+      "scheduled_maintenance_actions": [
+        "依据已核实的传动型式检查对应耦合器、隔离套或密封部件，按厂家规程记录磨损和间隙。"
+      ],
+      "spare_parts_and_tools": [
+        "双路光电测速仪",
+        "红外测温仪",
+        "专用液压油"
+      ],
+      "acceptance_criteria": "滑差率恢复至额定设计范围（如 2%~5%），无倍差频调制边带。",
+      "safety_and_redlines": "严格遵循分级复核原则，未补齐实测转速/齿数/轴承型号前禁止盲目大拆大修。",
+      "maintenance_actions": [
+        {
+          "text": "读取输入轴与输出轴既有转速记录，核对传动台账和滑差参考范围。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "依据已核实的传动型式检查对应耦合器、隔离套或密封部件，按厂家规程记录磨损和间隙。",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BEARING_OUTER_OR_EDM",
+      "hypothesis_id": "HYP_BEARING_OUTER_OR_EDM",
+      "name_zh": "滚动轴承外圈损伤／电蚀（竞争待辨）专项判别规程",
+      "category": "高频机械冲击",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "结合运行风险优先排程复核",
+        "SECONDARY_CANDIDATE": "按工况安排计划复测",
+        "WATCH_ITEM": "记录趋势并跟踪"
+      },
+      "possibility_basis_guide": "已确认或疑似滚动轴承支承的旋转测点，适用电机、泵风机、齿轮箱、传动轴等。",
+      "online_inspection_actions": [
+        "核对该测点轴承形式、型号、厂家 BPFO 与实测轴转速",
+        "同步对比轴承座温度、高频 RMS 与包络阶次"
+      ],
+      "scheduled_maintenance_actions": [
+        "经许可检查外圈滚道与润滑状态，核查磨粒、剥落或电蚀痕迹"
+      ],
+      "spare_parts_and_tools": [
+        "校准三轴振动采集",
+        "转速与电频记录",
+        "轴承厂家台账"
+      ],
+      "acceptance_criteria": "同轴、同速同负荷复测包络阶次和带宽 RMS，记录拆检证据及复测值。",
+      "safety_and_redlines": "由现场人员核查停机、能量隔离和复测条件。短窗吻合不作为拆检指令。",
+      "decisive_test_card": {
+        "action_key": "verify_bpfo_vs_electric_2fl",
+        "title": "铭牌核对与经许可的断电滑行试验",
+        "prerequisites": "先核对电机极数、轴承型号／厂家 BPFO 与同窗变频输出电频。滑行仅使用批准的计划停机，按现场许可与运行规程组织。",
+        "steps": [
+          "优先复用已有停机记录；同步记录转速、输出电频与高频波形。",
+          "对比输出解除前后同阶次包络、载波能量及两侧轴承座振动。"
+        ],
+        "electrical_expected": "电频或载波分量随输出解除显著衰减，支持电磁／PWM 分支。",
+        "mechanical_expected": "轴承特征阶次在机械滑降阶段连续可辨，提升机械分支支持度。",
+        "closure": "信号低于噪声、制动改变工况或测点不同均作待补证，按同速同负载复测。"
+      },
+      "maintenance_actions": [
+        {
+          "text": "核对该测点轴承形式、型号、厂家 BPFO 与实测轴转速",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "同步对比轴承座温度、高频 RMS 与包络阶次",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "经许可检查外圈滚道与润滑状态，核查磨粒、剥落或电蚀痕迹",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BEARING_OUTER_RACE",
+      "hypothesis_id": "HYP_BEARING_OUTER_RACE",
+      "name_zh": "滚动轴承外圈特征频吻合专项判别规程",
+      "category": "轴承运动学",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "结合运行风险优先排程复核",
+        "SECONDARY_CANDIDATE": "按工况安排计划复测",
+        "WATCH_ITEM": "记录趋势并跟踪"
+      },
+      "possibility_basis_guide": "具可追溯厂家 BPFO 或完整轴承几何，且已测得该轴实测转速的滚动轴承测点。",
+      "online_inspection_actions": [
+        "在稳定转速下复测目标轴 BPFO 与倍频"
+      ],
+      "scheduled_maintenance_actions": [
+        "有独立证据且批准停机时核验外圈滚道表面"
+      ],
+      "spare_parts_and_tools": [
+        "校准三轴振动采集",
+        "转速与电频记录",
+        "轴承厂家台账"
+      ],
+      "acceptance_criteria": "复测 BPFO 基频、倍频及同窗对照轴振动。",
+      "safety_and_redlines": "由现场人员核查停机、能量隔离和复测条件。短窗吻合不作为拆检指令。",
+      "decisive_test_card": {
+        "action_key": "verify_bpfo_vs_electric_2fl",
+        "title": "铭牌核对与经许可的断电滑行试验",
+        "prerequisites": "先核对电机极数、轴承型号／厂家 BPFO 与同窗变频输出电频。滑行仅使用批准的计划停机，按现场许可与运行规程组织。",
+        "steps": [
+          "优先复用已有停机记录；同步记录转速、输出电频与高频波形。",
+          "对比输出解除前后同阶次包络、载波能量及两侧轴承座振动。"
+        ],
+        "electrical_expected": "电频或载波分量随输出解除显著衰减，支持电磁／PWM 分支。",
+        "mechanical_expected": "轴承特征阶次在机械滑降阶段连续可辨，提升机械分支支持度。",
+        "closure": "信号低于噪声、制动改变工况或测点不同均作待补证，按同速同负载复测。"
+      },
+      "maintenance_actions": [
+        {
+          "text": "在稳定转速下复测目标轴 BPFO 与倍频",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "有独立证据且批准停机时核验外圈滚道表面",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_BEARING_FLUTING_EDM",
+      "hypothesis_id": "HYP_BEARING_FLUTING_EDM",
+      "name_zh": "轴承电蚀搓衣板纹（现场证据支持）专项判别规程",
+      "category": "电气与机械耦合",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "结合运行风险优先排程复核",
+        "SECONDARY_CANDIDATE": "按工况安排计划复测",
+        "WATCH_ITEM": "记录趋势并跟踪"
+      },
+      "possibility_basis_guide": "滚动轴承存在现场轴电压、电流或电蚀纹独立检查记录。",
+      "online_inspection_actions": [
+        "由电气专业查阅已有轴接地、轴电流记录与轴承选型台账。"
+      ],
+      "scheduled_maintenance_actions": [
+        "经许可检查滚道电蚀形貌、轴接地部件及轴承选型"
+      ],
+      "spare_parts_and_tools": [
+        "校准三轴振动采集",
+        "转速与电频记录",
+        "轴承厂家台账"
+      ],
+      "acceptance_criteria": "复测轴电流及同工况高频带 RMS，保留拆检影像与数据。",
+      "safety_and_redlines": "由现场人员核查停机、能量隔离和复测条件。短窗吻合不作为拆检指令。",
+      "decisive_test_card": {
+        "action_key": "verify_bpfo_vs_electric_2fl",
+        "title": "铭牌核对与经许可的断电滑行试验",
+        "prerequisites": "先核对电机极数、轴承型号／厂家 BPFO 与同窗变频输出电频。滑行仅使用批准的计划停机，按现场许可与运行规程组织。",
+        "steps": [
+          "优先复用已有停机记录；同步记录转速、输出电频与高频波形。",
+          "对比输出解除前后同阶次包络、载波能量及两侧轴承座振动。"
+        ],
+        "electrical_expected": "电频或载波分量随输出解除显著衰减，支持电磁／PWM 分支。",
+        "mechanical_expected": "轴承特征阶次在机械滑降阶段连续可辨，提升机械分支支持度。",
+        "closure": "信号低于噪声、制动改变工况或测点不同均作待补证，按同速同负载复测。"
+      },
+      "maintenance_actions": [
+        {
+          "text": "由电气专业查阅已有轴接地、轴电流记录与轴承选型台账。",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "经许可检查滚道电蚀形貌、轴接地部件及轴承选型",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    },
+    {
+      "maintenance_id": "MAINT_VFD_2FL_EM_ECCENTRICITY",
+      "hypothesis_id": "HYP_VFD_2FL_EM_ECCENTRICITY",
+      "name_zh": "4 极变频电机 2fL／动态气隙偏心专项判别规程",
+      "category": "电磁竞争机理",
+      "urgency_by_tier": {
+        "PRIMARY_CANDIDATE": "结合运行风险优先排程复核",
+        "SECONDARY_CANDIDATE": "按工况安排计划复测",
+        "WATCH_ITEM": "记录趋势并跟踪"
+      },
+      "possibility_basis_guide": "变频电机侧测点，疑似或已确认 4 极电机且存在约 4X 包络阶次。",
+      "online_inspection_actions": [
+        "核对铭牌极数与变频器输出电频，核查同窗包络对应关系"
+      ],
+      "scheduled_maintenance_actions": [
+        "由电气专业按规程核查接地、屏蔽、轴电流和气隙相关迹象"
+      ],
+      "spare_parts_and_tools": [
+        "校准三轴振动采集",
+        "转速与电频记录",
+        "轴承厂家台账"
+      ],
+      "acceptance_criteria": "同工况复查 2fL、载波及包络峰，开展同速对比。",
+      "safety_and_redlines": "由现场人员核查停机、能量隔离和复测条件。短窗吻合不作为拆检指令。",
+      "decisive_test_card": {
+        "action_key": "verify_bpfo_vs_electric_2fl",
+        "title": "铭牌核对与经许可的断电滑行试验",
+        "prerequisites": "先核对电机极数、轴承型号／厂家 BPFO 与同窗变频输出电频。滑行仅使用批准的计划停机，按现场许可与运行规程组织。",
+        "steps": [
+          "优先复用已有停机记录；同步记录转速、输出电频与高频波形。",
+          "对比输出解除前后同阶次包络、载波能量及两侧轴承座振动。"
+        ],
+        "electrical_expected": "电频或载波分量随输出解除显著衰减，支持电磁／PWM 分支。",
+        "mechanical_expected": "轴承特征阶次在机械滑降阶段连续可辨，提升机械分支支持度。",
+        "closure": "信号低于噪声、制动改变工况或测点不同均作待补证，按同速同负载复测。"
+      },
+      "maintenance_actions": [
+        {
+          "text": "核对铭牌极数与变频器输出电频，核查同窗包络对应关系",
+          "stage": "online",
+          "execution_safety_mode": "online_non_contact"
+        },
+        {
+          "text": "由电气专业按规程核查接地、屏蔽、轴电流和气隙相关迹象",
+          "stage": "shutdown",
+          "execution_safety_mode": "shutdown_loto_only"
+        }
+      ]
+    }
+  ],
+  "family_guides": {
+    "直联旋转流体机械族": {
+      "family": "直联旋转流体机械族",
+      "covered_equipment_examples": [
+        "螺杆式空压机",
+        "离心式风机",
+        "离心泵",
+        "罗茨风机",
+        "真空泵"
+      ],
+      "key_focus_points": "重点区分工频/变频电磁载波（1~5 kHz）、流体/转子啮合脉动（BPF / 螺杆啮合谐波梳）与热平衡态联轴器对中（轴向比 A/max(V,H)）。",
+      "routine_pm_interval": "每 10 分钟自动温振哨兵巡检；每周复核油位/压差；每半年激光对中复核。"
+    },
+    "齿轮变速传动族": {
+      "family": "齿轮变速传动族",
+      "covered_equipment_examples": [
+        "齿轮箱",
+        "减速机",
+        "螺杆式机械过滤器",
+        "造粒机齿轮箱"
+      ],
+      "key_focus_points": "重点监控啮合频率 GMF 高次谐波梳（R7）及其两侧 ±k*f_r 调制边带（算子04 倒谱）与润滑油铁谱磨粒。",
+      "routine_pm_interval": "每月检查磁堵铁屑与油质；每季度倒谱边带趋势对比。"
+    },
+    "皮带与耦合器滑差族": {
+      "family": "皮带与耦合器滑差族",
+      "covered_equipment_examples": [
+        "皮带传动风机",
+        "磁力泵",
+        "液力耦合器传动机组"
+      ],
+      "key_focus_points": "重点监控主/从动轴非整数倍双转频并存（R2）与滑差率（算子09），切勿将从动轴转速直接按电机极对数反推。",
+      "routine_pm_interval": "每月皮带张力与端面共面激光校准；每季度滑差率标定。"
+    },
+    "往复与冲击脉动族": {
+      "family": "往复与冲击脉动族",
+      "covered_equipment_examples": [
+        "往复式空压机",
+        "柱塞泵",
+        "均质机"
+      ],
+      "key_focus_points": "本身具有高阶冲击谐波，重点通过曲轴转角 36 窗包络（算子07）与各阀室温度对称性识别气阀漏气或十字头松动。",
+      "routine_pm_interval": "每周气阀盖红外测温对比；每季度气阀阀片与弹簧预防性抽检。"
+    },
+    "多电机双驱协同机组": {
+      "family": "多电机双驱协同机组",
+      "covered_equipment_examples": [
+        "螺杆压缩机组（双级双驱）",
+        "双驱辊压机",
+        "双驱搅拌机"
+      ],
+      "key_focus_points": "重点监控双驱电流/功率不对称度（算子10）与双电机转频微差引起的差频拍振。",
+      "routine_pm_interval": "每月核对双驱主从转矩均衡参数与同步带/联轴器状态。"
+    },
+    "单电机残缺模板族": {
+      "family": "单电机残缺模板族",
+      "covered_equipment_examples": [
+        "单电机监测点",
+        "借用模板设备"
+      ],
+      "key_focus_points": "优先补齐负载侧拓扑映射，避免单点振动特征脱离负载端机械机理孤立定性。",
+      "routine_pm_interval": "结合台账治理逐步补全负载侧测点或手持巡检基线。"
+    }
+  },
+  "evidence_version": "4.0",
+  "maintenance_safety_schema": "4.2.1"
+}

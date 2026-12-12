@@ -1,0 +1,1273 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "deterministic_evidence_ranked_no_fake_probabilities",
+  "source_excel": "故障假设知识库_导入模板.xlsx",
+  "total_hypotheses": 26,
+  "hypotheses": [
+    {
+      "hypothesis_id": "HYP_UNBALANCE_1X",
+      "name_zh": "转子质量不平衡（1X 径向主导）",
+      "category": "机械低频",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R1_LF_DOMINANT_VELOCITY"
+      ],
+      "evidence_checklist": [
+        "10-1000 Hz 速度谱以 1X 单峰主导（单峰能量占比 >= 60%）",
+        "径向（H/V）幅值显著大于轴向（A/max(V,H) < 0.5）",
+        "幅值随转速平方单调变化且 2X/3X 谐波较弱"
+      ],
+      "required_supplements": [
+        "电机铭牌额定转速/极数或实测转速（确认主峰是否等于 1X）",
+        "同测点 H（水平）与 A（轴向）同步波形",
+        "相邻轴承端（如叶轮端 vs 电机端）同步波形对比传递衰减"
+      ],
+      "field_inspection_actions": [
+        "检查叶轮/转子积灰、结垢、腐蚀或配重块脱落",
+        "复核联轴器/皮带轮偏心及动平衡记录，必要时安排现场动平衡"
+      ],
+      "anti_false_positive_notes": "未核实实测转速前不得将未知单一低频峰直接确诊为 1X 不平衡；须排除基础共振放大与皮带从动轴转频。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：电机铭牌额定转速/极数或实测转速（确认主峰是否等于 1X）；同测点 H（水平）与 A（轴向）同步波形；相邻轴承端（如叶轮端 vs 电机端）同步波形对比传递衰减。",
+        "excitation_and_path": "转子质量不平衡（1X 径向主导）在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_UNBALANCE_1X_RULE",
+            "desc": "触发对应规则链（R1_LF_DOMINANT_VELOCITY）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_UNBALANCE_1X_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：未核实实测转速前不得将未知单一低频峰直接确诊为 1X 不平衡；须排除基础共振放大与皮带从动轴转频。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查叶轮/转子积灰、结垢、腐蚀或配重块脱落；复核联轴器/皮带轮偏心及动平衡记录，必要时安排现场动平衡。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_STRUCTURAL_RESONANCE",
+      "name_zh": "机座/基础/管路结构共振放大",
+      "category": "结构动力学",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R1_LF_DOMINANT_VELOCITY"
+      ],
+      "evidence_checklist": [
+        "单一频率呈现极高速度烈度（如 >15 mm/s）且高次谐波极弱",
+        "V/H 方向比严重不对称（常见单向刚度不足导致 V/H >= 2.5 或 H/V >= 2.5）",
+        "启停机或变频调速时在窄转速区间内出现剧烈峰值突跳"
+      ],
+      "required_supplements": [
+        "同测点 V/H/A 三轴同步波形（核验方向刚度比）",
+        "启停机或变转速过程 10 分钟趋势/瀑布图",
+        "地脚与机座结构敲击模态测试或基础巡检记录"
+      ],
+      "field_inspection_actions": [
+        "检查底座焊接开裂、减振器老化、地脚灌浆空鼓或管路硬连接应力",
+        "若为变频设备，可在安全工艺范围内微调运行频率 ±2~3 Hz 观察幅值是否骤降"
+      ],
+      "anti_false_positive_notes": "共振与不平衡在单点稳态谱上均表现为单峰突出，必须结合三轴方向比或变转速/敲击试验区分。",
+      "mechanism_template": {
+        "applicable_scope": "适用于各类旋转机械及其机座、基础、支架与进出口管路；需结合实测转速、多测点对比与结构模态信息。",
+        "excitation_and_path": "激励可来自转频、叶频、啮合或电磁等外部/内部源；当激励频率落入机座、基础、管路或支架的固有频率附近时，经结构传递路径产生窄带放大（激励来源与结构放大属两层独立机理，可同时存在）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_RES_NARROWBAND",
+            "desc": "频谱存在突出窄带主峰（10–1000 Hz）",
+            "check_key": "has_lf_narrowband"
+          },
+          {
+            "id": "EXP_RES_SPEED_SWEEP",
+            "desc": "跨转速或变负荷时，窄带幅值在特定频率区间剧烈放大且相位发生约 90°–180° 翻转",
+            "check_key": "speed_sweep_amplification"
+          },
+          {
+            "id": "EXP_RES_MULTIPOINT",
+            "desc": "机座、基础、支架或管路同频幅值高于或与电机自由端呈明显放大传递关系",
+            "check_key": "multipoint_structural_amp"
+          }
+        ],
+        "competing_hypotheses": [
+          "HYP_AERO_STALL_BPF（水力/气动叶频激励）",
+          "HYP_LOOSENESS_SOFTFOOT（机械松动/软脚）",
+          "HYP_EXTERNAL_TRANSMISSION（邻机振源传入）"
+        ],
+        "discrimination_tests": "在相近负荷下对比不同转速（或启停机过程）主峰是否随转速等比例移动并在窄区间放大；同步对比电机自由端、电机负载端、泵端轴承座、底座与进出口管路同频幅值及相位。",
+        "priority_change_criteria": "若跨转速出现窄带幅值陡增+相位翻转，或底座/管路同频幅值显著高于轴承座，则提升本假设优先级；若主峰严格随转速移动且幅值平缓无放大尖峰，则降低共振优先级并转向激励源排查。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_LOOSENESS_SOFTFOOT",
+      "name_zh": "机械松动 / 电机底脚软脚 / 轴承座配合松动",
+      "category": "机械低频",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R1_LF_DOMINANT_VELOCITY",
+        "R4_UHF_SYNC_RUB_OR_LUBE"
+      ],
+      "evidence_checklist": [
+        "垂直向显著高于水平向（V/H >= 2.0）或出现 1X~5X 多阶谐波/0.5X 分谐波",
+        "超高频段（5-10 kHz）出现与转频同步的周期性敲击高峭度",
+        "电机端幅值远高于负载端且紧固螺栓松动"
+      ],
+      "required_supplements": [
+        "同测点 H（水平）同步波形（计算 V/H 比值）",
+        "电机非负载端与负载端跨测点幅值对比"
+      ],
+      "field_inspection_actions": [
+        "现场逐一复紧电机底脚螺栓、检查垫片虚接（软脚）及轴承座压盖间隙",
+        "检查机架焊缝及基础地脚螺栓松动情况"
+      ],
+      "anti_false_positive_notes": "单 V 向数据无法独立确认松动，必须以 H 向对比或现场螺栓扭矩复核作为闭环证据。",
+      "mechanism_template": {
+        "applicable_scope": "适用于电机、泵体、风机、压缩机等底座地脚螺栓、轴承座结合面与机座支撑结构；需多测点底脚相对振动及检修检查记录。",
+        "excitation_and_path": "结合面刚度非线性或预紧力不足，在旋转激励作用下产生单向限位/拍击响应，表现为多阶同步谐波族（1×/2×/3×…）或分频成分；单个测点的单一窄带主峰无法定位具体松动部位。",
+        "expected_signatures": [
+          {
+            "id": "EXP_LOOSE_LF_VEL",
+            "desc": "低频段（10–1000 Hz）存在显著速度响应",
+            "check_key": "has_lf_velocity"
+          },
+          {
+            "id": "EXP_LOOSE_HARMONICS",
+            "desc": "存在 1×/2×/3× 等多阶谐波族或重复冲击特征",
+            "check_key": "harmonic_family_detected"
+          },
+          {
+            "id": "EXP_LOOSE_REL_VIB",
+            "desc": "地脚与底座/基础间存在显著相对振动或相位跳变，且方向刚度显著各向异性",
+            "check_key": "soft_foot_relative_vib"
+          }
+        ],
+        "competing_hypotheses": [
+          "HYP_STRUCTURAL_RESONANCE（结构共振放大）",
+          "HYP_MISALIGNMENT（轴系不对中）",
+          "HYP_UNBALANCE_1X（转子不平衡）"
+        ],
+        "discrimination_tests": "检查低频频谱是否存在 1×/2×/3× 多阶谐波族与重复冲击；在电机及主机四个底脚与底座间对比同频幅值与相位（松动通常呈现上下跨结合面幅值陡降或反相）；在计划停机窗口用塞尺与力矩扳手复核。",
+        "priority_change_criteria": "若检出多阶谐波族且底脚与底座间相对振动显著（或停机塞尺查实软脚），则提升至有独立证据支持/经现场验证；若仅为单一高频窄带峰且无谐波族与结合面相对振动，则降低机械松动优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_MISALIGNMENT",
+      "name_zh": "轴系不对中（联轴器平行/角度偏心）",
+      "category": "机械低频",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族"
+      ],
+      "trigger_rules": [
+        "R6_SENTINEL_WAVEFORM_FUSION"
+      ],
+      "evidence_checklist": [
+        "轴向振动突出（A/max(V,H) >= 0.65）",
+        "频谱中 2X 占比显著（常伴随 1X、3X），且联轴器两侧测点均偏高"
+      ],
+      "required_supplements": [
+        "电机负载端与负载侧 A（轴向）同步波形",
+        "联轴器形式及最近一次激光对中记录"
+      ],
+      "field_inspection_actions": [
+        "停机检查联轴器弹性体/膜片磨损、联轴器温度及热态对中偏差"
+      ],
+      "anti_false_positive_notes": "缺乏轴向测点与实测 2X 占比时不得仅凭径向 1X 主峰归因于不对中。",
+      "mechanism_template": {
+        "applicable_scope": "适用于联轴器直联或齿轮联轴器连接的电机-主机轴系；需联轴器型式、冷/热态对中记录及跨联轴器两侧测点（电机端与主机端）同步数据。",
+        "excitation_and_path": "角向或平行不对中在联轴器处产生 1×/2× 周期性轴向推力与径向反力，典型特征为轴向振动突出且联轴器两侧轴向呈 180° 反相。",
+        "expected_signatures": [
+          {
+            "id": "EXP_MIS_AXIAL_RATIO",
+            "desc": "热平衡稳态或短窗轴向速度占比显著（A/max(V,H) >= 0.65）",
+            "check_key": "has_axial_dominance"
+          },
+          {
+            "id": "EXP_MIS_1X2X",
+            "desc": "轴向频谱以 1×/2× 转频为主导（非单纯高阶窄带）",
+            "check_key": "axial_1x2x_dominant"
+          },
+          {
+            "id": "EXP_MIS_CROSS_PHASE",
+            "desc": "联轴器两侧（电机负载端 vs 主机驱动端）轴向 1×/2× 存在约 180° 相位差",
+            "check_key": "coupling_phase_opposite"
+          }
+        ],
+        "competing_hypotheses": [
+          "HYP_STRUCTURAL_RESONANCE（轴向结构共振）",
+          "HYP_AERO_STALL_BPF（轴向水力推力脉动）",
+          "HYP_LOOSENESS_SOFTFOOT（软脚诱发假不对中）"
+        ],
+        "discrimination_tests": "先核实联接形式，若配置联轴器，补采电机负载端与从动机驱动端同步三轴波形，核查轴向 1×/2× 占比与跨联轴器相位差，并核对联轴器类型及最近一次热态对中记录。",
+        "priority_change_criteria": "若跨联轴器两侧轴向 1×/2× 突出且相位近 180°，则提升优先级；若轴向能量集中于高阶窄带（如 303.8 Hz）而 1×/2× 很低，则不对中仅作次要伴随线索。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BELT_SLIP_ECCENTRIC",
+      "name_zh": "皮带轮偏心 / 皮带张紧异常 / 滑差双轴转频并存",
+      "category": "传动系统",
+      "applicable_families": [
+        "皮带与耦合器滑差族",
+        "直联旋转流体机械族",
+        "齿轮变速传动族"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS",
+        "R1_LF_DOMINANT_VELOCITY"
+      ],
+      "evidence_checklist": [
+        "低频谱同时出现两组非整数倍独立主峰（分别对应电机轴转频与从动轴转频）",
+        "皮带通过频率（通常 <1X）及其谐波出现或皮带滑差率异常增大"
+      ],
+      "required_supplements": [
+        "传动方式确认（直驱 vs 皮带轮）及主/从动皮带轮节圆直径",
+        "皮带型号、根数与实际从动轴转速"
+      ],
+      "field_inspection_actions": [
+        "检查皮带松紧度、皮带磨损/跳动及主从皮带轮端面共面度（对轮找正）"
+      ],
+      "anti_false_positive_notes": "部分现场风机在 CMS 中选用“离心式风机”模板但实际为皮带传动，须先核对传动拓扑。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 皮带与耦合器滑差族、直联旋转流体机械族、齿轮变速传动族；所需关键台账：传动方式确认（直驱 vs 皮带轮）及主/从动皮带轮节圆直径；皮带型号、根数与实际从动轴转速。",
+        "excitation_and_path": "皮带轮偏心 / 皮带张紧异常 / 滑差双轴转频并存在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_BELT_SLIP_ECCENTRIC_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS, R1_LF_DOMINANT_VELOCITY）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_BELT_SLIP_ECCENTRIC_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：部分现场风机在 CMS 中选用“离心式风机”模板但实际为皮带传动，须先核对传动拓扑。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查皮带松紧度、皮带磨损/跳动及主从皮带轮端面共面度（对轮找正）。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_VFD_PWM_EM_HARMONIC",
+      "name_zh": "变频器 PWM 载波开关激励 / 电机电磁槽谐波",
+      "category": "电气与电磁",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R3_HF_PWM_OR_EM_COMB"
+      ],
+      "evidence_checklist": [
+        "1-5 kHz 频段聚集 >=40% 加速度能量（常见 2-6 kHz 变频载波区）",
+        "高频梳状峰与 2.5-5 kHz 包络谱呈现严格 50/100/200/300 Hz 整数倍边带",
+        "低频段存在精准 100 Hz（2倍工频）电磁分量"
+      ],
+      "required_supplements": [
+        "确认是否配备变频器及变频器当前运行频率、PWM 载波频率设置",
+        "电机三相电流不平衡度与接地碳刷/绝缘轴承配置情况"
+      ],
+      "field_inspection_actions": [
+        "检查变频器输出滤波器、电缆屏蔽接地与电机轴电流/电蚀防护状态",
+        "排查电机定子绕组绝缘与三相电流平衡度"
+      ],
+      "anti_false_positive_notes": "高频 PWM 电磁边带极易被传统高频加速度阈值误报为“滚动轴承严重故障”，必须通过 50 Hz 边带间隔识别加以隔离。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：确认是否配备变频器及变频器当前运行频率、PWM 载波频率设置；电机三相电流不平衡度与接地碳刷/绝缘轴承配置情况。",
+        "excitation_and_path": "变频器 PWM 载波开关激励 / 电机电磁槽谐波在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_VFD_PWM_EM_HARMONIC_RULE",
+            "desc": "触发对应规则链（R3_HF_PWM_OR_EM_COMB）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_VFD_PWM_EM_HARMONIC_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：高频 PWM 电磁边带极易被传统高频加速度阈值误报为“滚动轴承严重故障”，必须通过 50 Hz 边带间隔识别加以隔离。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查变频器输出滤波器、电缆屏蔽接地与电机轴电流/电蚀防护状态；排查电机定子绕组绝缘与三相电流平衡度。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_MOTOR_AIRGAP_ECCENTRICITY",
+      "name_zh": "电机定转子气隙偏心 / 转子断条电磁异常",
+      "category": "电气与电磁",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R3_HF_PWM_OR_EM_COMB"
+      ],
+      "evidence_checklist": [
+        "100 Hz（2FL）幅值突出且周围出现极通过频率（2*s*f_grid）边带",
+        "断电滑行瞬间高频/100 Hz 分量立即消失（区别于机械故障）"
+      ],
+      "required_supplements": [
+        "断电瞬间（Coast-down）波形或电机电流频谱（MCSA）",
+        "电机额定功率、极数与实测转差率"
+      ],
+      "field_inspection_actions": [
+        "测量三相空载/负载电流波动，检查电机端盖止口配合与气隙均匀度"
+      ],
+      "anti_false_positive_notes": "需通过断电瞬间幅值是否骤降来最终区分电磁激励与机械 2X。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、单电机残缺模板族；所需关键台账：断电瞬间（Coast-down）波形或电机电流频谱（MCSA）；电机额定功率、极数与实测转差率。",
+        "excitation_and_path": "电机定转子气隙偏心 / 转子断条电磁异常在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_MOTOR_AIRGAP_ECCENTRICITY_RULE",
+            "desc": "触发对应规则链（R3_HF_PWM_OR_EM_COMB）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_MOTOR_AIRGAP_ECCENTRICITY_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：需通过断电瞬间幅值是否骤降来最终区分电磁激励与机械 2X。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：测量三相空载/负载电流波动，检查电机端盖止口配合与气隙均匀度。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BEARING_EARLY_LUBE_RUB",
+      "name_zh": "轴承早期润滑不良 / 周期性轻微动静碰摩",
+      "category": "轴承与摩擦",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R4_UHF_SYNC_RUB_OR_LUBE",
+        "R6_SENTINEL_WAVEFORM_FUSION"
+      ],
+      "evidence_checklist": [
+        "全频峭度尚低（约 3~4），但 5-10 kHz 超高频局部峭度显著升高（>=5.0）",
+        "超高频包络解调主峰与转频主峰同步（提示周期性摩擦或油膜局部破裂）",
+        "若 10 分钟趋势出现温升（Q1 象限），劣化风险显著升级"
+      ],
+      "required_supplements": [
+        "近 14~30 天 10 分钟设备温度与高频加速度宏观趋势",
+        "轴承润滑脂加注周期、油脂牌号及最近补脂时间"
+      ],
+      "field_inspection_actions": [
+        "使用超声波听诊/红外测温复核轴承端盖温升与异响",
+        "按规程检查润滑脂干涸/污染/过量情况，并排查密封环或风罩轻微碰摩"
+      ],
+      "anti_false_positive_notes": "严禁在无轴承型号与非同步故障频簇时直接定性为轴承内外圈剥落。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：近 14~30 天 10 分钟设备温度与高频加速度宏观趋势；轴承润滑脂加注周期、油脂牌号及最近补脂时间。",
+        "excitation_and_path": "轴承早期润滑不良 / 周期性轻微动静碰摩在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_BEARING_EARLY_LUBE_RUB_RULE",
+            "desc": "触发对应规则链（R4_UHF_SYNC_RUB_OR_LUBE, R6_SENTINEL_WAVEFORM_FUSION）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_BEARING_EARLY_LUBE_RUB_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：严禁在无轴承型号与非同步故障频簇时直接定性为轴承内外圈剥落。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：使用超声波听诊/红外测温复核轴承端盖温升与异响；按规程检查润滑脂干涸/污染/过量情况，并排查密封环或风罩轻微碰摩。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BEARING_SPALLING_ASYNC",
+      "name_zh": "滚动轴承早期/中期局部剥落（非同步冲击待补证）",
+      "category": "轴承与摩擦",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R5_UHF_ASYNC_BEARING_IMPACT",
+        "R6_SENTINEL_WAVEFORM_FUSION"
+      ],
+      "evidence_checklist": [
+        "5-10 kHz 或最优共振带局部峭度 >= 5.0",
+        "包络谱存在清晰的非整数倍转频周期冲击峰及其 2~3 阶谐波族",
+        "高频加速度 RMS 与轴承温度呈同工况上升趋势"
+      ],
+      "required_supplements": [
+        "该测点精确滚动轴承型号（用于计算 BPFO/BPFI/BSF/FTF 进入 L2 精诊）",
+        "近 30 天 10 分钟高频加速度与温度趋势"
+      ],
+      "field_inspection_actions": [
+        "缩短点检周期并做听诊/油样铁谱检查，备件提前预警"
+      ],
+      "anti_false_positive_notes": "在未补齐轴承型号与实测转速前，仅输出“非同步周期冲击（待补证）”，严禁硬猜外圈/内圈/滚动体部位。",
+      "mechanism_template": {
+        "applicable_scope": "适用于滚动轴承支撑部位；需轴承具体型号（内外圈/滚动体/保持架几何参数）、实测转速及多轴/多工况高频包络数据。",
+        "excitation_and_path": "滚道或滚动体局部疲劳剥落产生周期性高频冲击脉冲，激发轴承座高频固有共振，在带通包络谱中呈现与转频非整数倍的故障特征频率（BPFO/BPFI/BSF/FTF）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_BRG_KURT",
+            "desc": "高频共振带内峭度达到冲击门控阈值（>= 3.80）",
+            "check_key": "has_hf_kurtosis_impact"
+          },
+          {
+            "id": "EXP_BRG_ENVELOPE",
+            "desc": "高频包络谱检出显著非同步周期冲击峰及其谐波/边带",
+            "check_key": "has_periodic_envelope_impact"
+          },
+          {
+            "id": "EXP_BRG_KINEMATIC",
+            "desc": "包络周期频率与已知轴承型号运动学特征频率吻合",
+            "check_key": "bearing_kinematic_matched"
+          }
+        ],
+        "competing_hypotheses": [
+          "HYP_BEARING_EARLY_LUBE_RUB（润滑不良/轻微碰摩）",
+          "HYP_VFD_PWM_EM_HARMONIC（高频电磁载波调制）",
+          "HYP_CAVITATION_HYDRAULIC（高频流体气蚀宽带噪声）"
+        ],
+        "discrimination_tests": "采集多轴（A/V/H）高频波形并执行时域周期性及包络解调分析，补录轴承型号与实测转速核验运动学特征频率，结合长期高频加速度与温度趋势。",
+        "priority_change_criteria": "仅当检出高峭度周期性包络冲击且与轴承特征频率吻合时升级为高优先拆检依据；单窗单轴峭度未触发仅说明本窗本轴未触发，不代表全工况/全测点完全排除早期损伤。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_AERO_STALL_BPF",
+      "name_zh": "风机气动脉动 / 旋转失速 / 叶片通过频率（BPF）激励",
+      "category": "流体与气动",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "皮带与耦合器滑差族",
+        "齿轮变速传动族",
+        "多电机双驱协同机组"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS",
+        "R1_LF_DOMINANT_VELOCITY"
+      ],
+      "evidence_checklist": [
+        "存在亚同步（0.5X~0.8X）失速脉动或叶片通过频率（Z×1X）主峰",
+        "振动幅值随风门开度、风量/风压负荷显著变化"
+      ],
+      "required_supplements": [
+        "风机叶轮叶片数 Z 及导叶数",
+        "报警时刻风门开度、进出口压差与运行电流"
+      ],
+      "field_inspection_actions": [
+        "核对风机是否运行在喘振/失速区或小流量节流工况，检查风道积灰与导叶卡涩"
+      ],
+      "anti_false_positive_notes": "缺少叶片数 Z 与风门工况数据时，BPF 仅作为候选假设保留。",
+      "mechanism_template": {
+        "applicable_scope": "适用于离心泵、轴流泵、离心/轴流风机及鼓风机等叶片式流体机械；需实测转速、叶轮叶片数、导叶数及流量/压差工况台账。",
+        "excitation_and_path": "叶轮叶片周期性扫过蜗壳隔舌或导叶产生叶片通过频率（BPF = Z × f_r）及其倍频水力/气动脉动激励，经泵壳/机壳及轴系传递至电机端（可同时激发管路或底座结构放大）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_BPF_NARROWBAND",
+            "desc": "频谱存在 >= 100 Hz 窄带主峰",
+            "check_key": "has_high_order_lf_peak"
+          },
+          {
+            "id": "EXP_BPF_ORDER_MATCH",
+            "desc": "主峰频率在分辨率与转速容差内吻合实测 1×BPF 或 2×BPF",
+            "check_key": "bpf_order_matched"
+          },
+          {
+            "id": "EXP_BPF_FLOW_SENSITIVE",
+            "desc": "幅值随流量、阀门开度或进出口压差变化而显著改变",
+            "check_key": "flow_pressure_sensitive"
+          }
+        ],
+        "competing_hypotheses": [
+          "HYP_STRUCTURAL_RESONANCE（管路/机座共振放大）",
+          "HYP_CAVITATION_HYDRAULIC（气蚀/液力脉动）",
+          "HYP_VFD_PWM_EM_HARMONIC（电磁谐波）"
+        ],
+        "discrimination_tests": "补录实测转速与叶轮叶片数，核验主峰是否吻合 Z×f_r 或 2×Z×f_r；对比泵端/风机端与电机自由端同频幅值（水力/气动源通常在流体端更强）；关联不同流量/阀门开度下的同频变化。",
+        "priority_change_criteria": "若主峰吻合实测叶频且流体端幅值高于电机自由端，或随流量/压差明显变化，则提升本假设优先级；若主峰偏离叶频且与工艺流量无关，则降低本假设优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_CAVITATION_HYDRAULIC",
+      "name_zh": "泵类气蚀 / 液力脉动 / 叶轮流道堵塞",
+      "category": "流体与气动",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS",
+        "R5_UHF_ASYNC_BEARING_IMPACT"
+      ],
+      "evidence_checklist": [
+        "高频宽带噪声底噪抬升（无固定周期窄峰，呈爆裂气蚀噪声特征）",
+        "低频出现叶片通过频率（VPF）或低频随机湍流脉动"
+      ],
+      "required_supplements": [
+        "泵进出口压力、液位/NPSH 及流量阀门开度",
+        "叶轮叶片数与介质温度"
+      ],
+      "field_inspection_actions": [
+        "检查入口滤网堵塞、吸入管漏气及阀门节流状态，监听泵壳有无沙砾爆裂声"
+      ],
+      "anti_false_positive_notes": "气蚀的高频宽带特征易与轴承摩擦混淆，需结合包络谱是否缺乏周期尖峰及入口压力核验。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族；所需关键台账：泵进出口压力、液位/NPSH 及流量阀门开度；叶轮叶片数与介质温度。",
+        "excitation_and_path": "泵类气蚀 / 液力脉动 / 叶轮流道堵塞在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_CAVITATION_HYDRAULIC_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS, R5_UHF_ASYNC_BEARING_IMPACT）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_CAVITATION_HYDRAULIC_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：气蚀的高频宽带特征易与轴承摩擦混淆，需结合包络谱是否缺乏周期尖峰及入口压力核验。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查入口滤网堵塞、吸入管漏气及阀门节流状态，监听泵壳有无沙砾爆裂声。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_SCREW_ROTOR_MESH",
+      "name_zh": "螺杆机阴阳转子啮合激励 / 排气脉动与加卸载冲击",
+      "category": "螺杆压缩",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "多电机双驱协同机组"
+      ],
+      "trigger_rules": [
+        "R3_HF_PWM_OR_EM_COMB",
+        "R2_DUAL_LF_NON_INTEGER_PEAKS"
+      ],
+      "evidence_checklist": [
+        "高频段出现转子齿数×转频（如 4×/5×/6×）及其谐波与倒谱调制边带",
+        "10 分钟趋势呈现双台阶加/卸载周期波动（需按 P25/P75 分层评估）"
+      ],
+      "required_supplements": [
+        "螺杆阴阳转子齿数（如 4:6 或 5:6）与排气压力/加卸载状态",
+        "同工况（纯加载态）历史趋势对比"
+      ],
+      "field_inspection_actions": [
+        "核对进气阀加卸载切换压力、油气分离压差及喷油温度"
+      ],
+      "anti_false_positive_notes": "严禁将螺杆机冷机启机或卸载→加载切换瞬间的高频尖峰误判为故障恶化。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、多电机双驱协同机组；所需关键台账：螺杆阴阳转子齿数（如 4:6 或 5:6）与排气压力/加卸载状态；同工况（纯加载态）历史趋势对比。",
+        "excitation_and_path": "螺杆机阴阳转子啮合激励 / 排气脉动与加卸载冲击在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_SCREW_ROTOR_MESH_RULE",
+            "desc": "触发对应规则链（R3_HF_PWM_OR_EM_COMB, R2_DUAL_LF_NON_INTEGER_PEAKS）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_SCREW_ROTOR_MESH_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：严禁将螺杆机冷机启机或卸载→加载切换瞬间的高频尖峰误判为故障恶化。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：核对进气阀加卸载切换压力、油气分离压差及喷油温度。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_GEAR_MESH_MODULATION",
+      "name_zh": "齿轮啮合磨损 / 断齿边带调制 / 齿隙偏大",
+      "category": "齿轮传动",
+      "applicable_families": [
+        "齿轮变速传动族",
+        "多电机双驱协同机组"
+      ],
+      "trigger_rules": [
+        "R3_HF_PWM_OR_EM_COMB",
+        "R2_DUAL_LF_NON_INTEGER_PEAKS"
+      ],
+      "evidence_checklist": [
+        "中高频出现齿轮啮合频率 GMF 及其高次谐波，两侧伴随输入/输出轴转频对称边带",
+        "算子 04（实倒谱）检出清晰的等间距边带族"
+      ],
+      "required_supplements": [
+        "齿轮箱各级齿数与速比（升级 L2 精诊用）",
+        "齿轮箱润滑油油温、油位与磁堵铁屑检查记录"
+      ],
+      "field_inspection_actions": [
+        "检查齿轮箱油质及磁堵金属碎屑，必要时内窥镜检查齿面点蚀/剥落"
+      ],
+      "anti_false_positive_notes": "无齿数时先通过算子 04 倒谱识别边带间距，不得猜测具体哪一级齿轮损坏。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 齿轮变速传动族、多电机双驱协同机组；所需关键台账：齿轮箱各级齿数与速比（升级 L2 精诊用）；齿轮箱润滑油油温、油位与磁堵铁屑检查记录。",
+        "excitation_and_path": "齿轮啮合磨损 / 断齿边带调制 / 齿隙偏大在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_GEAR_MESH_MODULATION_RULE",
+            "desc": "触发对应规则链（R3_HF_PWM_OR_EM_COMB, R2_DUAL_LF_NON_INTEGER_PEAKS）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_GEAR_MESH_MODULATION_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：无齿数时先通过算子 04 倒谱识别边带间距，不得猜测具体哪一级齿轮损坏。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查齿轮箱油质及磁堵金属碎屑，必要时内窥镜检查齿面点蚀/剥落。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_KILN_MILL_LOW_SPEED_IMPACT",
+      "name_zh": "低速重载窑/磨机大小齿轮啮合冲击与托轮/衬板异常",
+      "category": "低速重载",
+      "applicable_families": [
+        "齿轮变速传动族",
+        "多电机双驱协同机组"
+      ],
+      "trigger_rules": [
+        "R5_UHF_ASYNC_BEARING_IMPACT",
+        "R4_UHF_SYNC_RUB_OR_LUBE"
+      ],
+      "evidence_checklist": [
+        "极低转速段需要延长采样时长，常规 1.28 s 波形易出现频率分辨率不足",
+        "高频冲击能量与周期性载荷脉动耦合"
+      ],
+      "required_supplements": [
+        "筒体/磨盘实际转速、主减速机速比与喂料负荷",
+        "更长采样时长（如 >=10 s）的低频振动波形"
+      ],
+      "field_inspection_actions": [
+        "检查大小齿圈喷油润滑、托轮接触面偏载及衬板螺栓紧固状态"
+      ],
+      "anti_false_positive_notes": "1.28 s 高频波形对低速重载设备（<30 RPM）无法分辨主轴 1X，必须提示补采长时低频波形。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 齿轮变速传动族、多电机双驱协同机组；所需关键台账：筒体/磨盘实际转速、主减速机速比与喂料负荷；更长采样时长（如 >=10 s）的低频振动波形。",
+        "excitation_and_path": "低速重载窑/磨机大小齿轮啮合冲击与托轮/衬板异常在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_KILN_MILL_LOW_SPEED_IMPACT_RULE",
+            "desc": "触发对应规则链（R5_UHF_ASYNC_BEARING_IMPACT, R4_UHF_SYNC_RUB_OR_LUBE）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_KILN_MILL_LOW_SPEED_IMPACT_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：1.28 s 高频波形对低速重载设备（<30 RPM）无法分辨主轴 1X，必须提示补采长时低频波形。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查大小齿圈喷油润滑、托轮接触面偏载及衬板螺栓紧固状态。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_RECIP_VALVE_IMPACT",
+      "name_zh": "往复机气阀/液阀启闭冲击与连杆/十字头间隙异常",
+      "category": "往复冲击",
+      "applicable_families": [
+        "往复与冲击脉动族"
+      ],
+      "trigger_rules": [
+        "R4_UHF_SYNC_RUB_OR_LUBE",
+        "R5_UHF_ASYNC_BEARING_IMPACT"
+      ],
+      "evidence_checklist": [
+        "时域呈强周期性冲击脉冲（高峭度），与曲柄转角相锁",
+        "1X/2X 及多阶往复惯性力谐波突出"
+      ],
+      "required_supplements": [
+        "上止点（TDC）键相信号或缸盖/十字头同步波形（用于算子 07 曲柄角分箱）",
+        "各缸进出口排气温度与压力"
+      ],
+      "field_inspection_actions": [
+        "检查气阀阀片断裂/泄漏、填料密封温升及十字头滑道间隙"
+      ],
+      "anti_false_positive_notes": "往复机正常运行即具有高峭度脉冲背景，严禁直接套用离心旋转机械的峭度=3 基准判故障。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 往复与冲击脉动族；所需关键台账：上止点（TDC）键相信号或缸盖/十字头同步波形（用于算子 07 曲柄角分箱）；各缸进出口排气温度与压力。",
+        "excitation_and_path": "往复机气阀/液阀启闭冲击与连杆/十字头间隙异常在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_RECIP_VALVE_IMPACT_RULE",
+            "desc": "触发对应规则链（R4_UHF_SYNC_RUB_OR_LUBE, R5_UHF_ASYNC_BEARING_IMPACT）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_RECIP_VALVE_IMPACT_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：往复机正常运行即具有高峭度脉冲背景，严禁直接套用离心旋转机械的峭度=3 基准判故障。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：检查气阀阀片断裂/泄漏、填料密封温升及十字头滑道间隙。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_MULTI_DRIVE_LOAD_IMBALANCE",
+      "name_zh": "多电机/双驱协同机组功率分配不均与机械耦合拍振",
+      "category": "多驱协同",
+      "applicable_families": [
+        "多电机双驱协同机组"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS",
+        "R1_LF_DOMINANT_VELOCITY"
+      ],
+      "evidence_checklist": [
+        "两台驱动电机存在微小转差，低频谱出现双近频拍振（Beat）或非对称载荷振动",
+        "算子 10 功率不对称度超限且单侧驱动端温振偏高"
+      ],
+      "required_supplements": [
+        "双侧/多侧驱动电机同工况有功功率/电流记录",
+        "两侧驱动端同步三轴波形与温度趋势"
+      ],
+      "field_inspection_actions": [
+        "核查主从变频器转矩限幅/速度环参数同步性及两侧联轴器/减速机传动间隙"
+      ],
+      "anti_false_positive_notes": "双驱机组单侧高振可能是另一侧欠载导致过载转移，必须联合比对双侧功率与振动。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 多电机双驱协同机组；所需关键台账：双侧/多侧驱动电机同工况有功功率/电流记录；两侧驱动端同步三轴波形与温度趋势。",
+        "excitation_and_path": "多电机/双驱协同机组功率分配不均与机械耦合拍振在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_MULTI_DRIVE_LOAD_IMBALANCE_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS, R1_LF_DOMINANT_VELOCITY）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_MULTI_DRIVE_LOAD_IMBALANCE_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：双驱机组单侧高振可能是另一侧欠载导致过载转移，必须联合比对双侧功率与振动。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：核查主从变频器转矩限幅/速度环参数同步性及两侧联轴器/减速机传动间隙。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_EXTERNAL_TRANSMISSION",
+      "name_zh": "邻机或共用基础外部振源传入",
+      "category": "外部干扰",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS"
+      ],
+      "evidence_checklist": [
+        "主导频率既非本机转频也非其谐波/工频，且在停机态（off）仍持续存在该频率峰"
+      ],
+      "required_supplements": [
+        "本机停机态背景振动频谱与相邻运行机组转速列表"
+      ],
+      "field_inspection_actions": [
+        "停机对比背景频谱，排查共用管廊、共用基础的邻近风机/水泵/空压机传递路径"
+      ],
+      "anti_false_positive_notes": "若停机态波形仍有相同频率峰，须直接排除本机转子故障。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：本机停机态背景振动频谱与相邻运行机组转速列表。",
+        "excitation_and_path": "邻机或共用基础外部振源传入在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_EXTERNAL_TRANSMISSION_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_EXTERNAL_TRANSMISSION_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：若停机态波形仍有相同频率峰，须直接排除本机转子故障。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：停机对比背景频谱，排查共用管廊、共用基础的邻近风机/水泵/空压机传递路径。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_COOLING_OR_ELECTRICAL_THERMAL",
+      "name_zh": "散热冷却受阻 / 润滑油路温升 / 电气过载（纯热异常 Q4）",
+      "category": "热工与电气",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R6_SENTINEL_WAVEFORM_FUSION"
+      ],
+      "evidence_checklist": [
+        "10 分钟趋势处于 Q4 象限（设备温度显著升高，但速度与高频加速度均平稳）"
+      ],
+      "required_supplements": [
+        "环境温度、冷却风/水路流量及电机负载电流曲线"
+      ],
+      "field_inspection_actions": [
+        "优先排查散热风扇堵灰、冷却器结垢、油位偏低或电气过流，无需优先拆检机械转子"
+      ],
+      "anti_false_positive_notes": "纯温升无振动的 Q4 象限默认不触发高频波形精诊。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：环境温度、冷却风/水路流量及电机负载电流曲线。",
+        "excitation_and_path": "散热冷却受阻 / 润滑油路温升 / 电气过载（纯热异常 Q4）在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_COOLING_OR_ELECTRICAL_THERMAL_RULE",
+            "desc": "触发对应规则链（R6_SENTINEL_WAVEFORM_FUSION）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_COOLING_OR_ELECTRICAL_THERMAL_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：纯温升无振动的 Q4 象限默认不触发高频波形精诊。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：优先排查散热风扇堵灰、冷却器结垢、油位偏低或电气过流，无需优先拆检机械转子。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_SINGLE_MOTOR_TEMPLATE_GAP",
+      "name_zh": "单电机残缺模板风险（缺失负载侧测点拓扑）",
+      "category": "模板与数据治理",
+      "applicable_families": [
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R1_LF_DOMINANT_VELOCITY",
+        "R2_DUAL_LF_NON_INTEGER_PEAKS"
+      ],
+      "evidence_checklist": [
+        "CMS 仅配置了 2 个电机侧测点，缺乏被驱动主机（泵/搅拌/磨机/压缩机）本体测点"
+      ],
+      "required_supplements": [
+        "补录被驱动主机类型、传动链结构与实际测点安装位置照片"
+      ],
+      "field_inspection_actions": [
+        "现场手持测振仪补测负载主机端振动，防止仅凭电机端盲推主机故障"
+      ],
+      "anti_false_positive_notes": "单电机残缺模板严禁直接外推被驱动主机内部故障类型。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 单电机残缺模板族；所需关键台账：补录被驱动主机类型、传动链结构与实际测点安装位置照片。",
+        "excitation_and_path": "单电机残缺模板风险（缺失负载侧测点拓扑）在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_SINGLE_MOTOR_TEMPLATE_GAP_RULE",
+            "desc": "触发对应规则链（R1_LF_DOMINANT_VELOCITY, R2_DUAL_LF_NON_INTEGER_PEAKS）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_SINGLE_MOTOR_TEMPLATE_GAP_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：单电机残缺模板严禁直接外推被驱动主机内部故障类型。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：现场手持测振仪补测负载主机端振动，防止仅凭电机端盲推主机故障。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_TEMPLATE_BORROWING_MISMATCH",
+      "name_zh": "现场模板借用不匹配风险（禁止直接套用模板物理机理）",
+      "category": "模板与数据治理",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "皮带与耦合器滑差族"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS"
+      ],
+      "evidence_checklist": [
+        "该 CMS 模板在现场存在跨品类借用历史（如用立式风机/磁力泵模板挂载吹瓶机部件）"
+      ],
+      "required_supplements": [
+        "核对设备实例真实机械结构并确认 topology.json 中 enabled 字段已审核开启"
+      ],
+      "field_inspection_actions": [
+        "先核实设备实物铭牌与测点绑定关系，再执行针对性机理分析"
+      ],
+      "anti_false_positive_notes": "模板借用实例在未核对单机拓扑前，默认仅保留通用低频/高频筛查，禁止套用原模板流体/叶轮机理。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、皮带与耦合器滑差族；所需关键台账：核对设备实例真实机械结构并确认 topology.json 中 enabled 字段已审核开启。",
+        "excitation_and_path": "现场模板借用不匹配风险（禁止直接套用模板物理机理）在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_TEMPLATE_BORROWING_MISMATCH_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_TEMPLATE_BORROWING_MISMATCH_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：模板借用实例在未核对单机拓扑前，默认仅保留通用低频/高频筛查，禁止套用原模板流体/叶轮机理。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：先核实设备实物铭牌与测点绑定关系，再执行针对性机理分析。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_DATA_TIMEBASE_UNIT_CORRUPTION",
+      "name_zh": "采集导出时基漂移或量纲缺失（数据质量前置拦截）",
+      "category": "模板与数据治理",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "齿轮变速传动族",
+        "皮带与耦合器滑差族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "单电机残缺模板族"
+      ],
+      "trigger_rules": [
+        "R0_FORMAT_TIMEBASE_AUDIT"
+      ],
+      "evidence_checklist": [
+        "CSV 表头列数与数据列数不匹配，或标称采样率与时间轴真实采样率偏差 > 1%",
+        "导出文件缺失物理工程单位（m/s² / g / mm/s）"
+      ],
+      "required_supplements": [
+        "向 CMS 厂商确认硬件真实采样时钟并修复导出脚本 Schema"
+      ],
+      "field_inspection_actions": [
+        "采用 Layer 1 物理锚点自校准采样率继续试算，并在报告显著位置标注时基校准告警"
+      ],
+      "anti_false_positive_notes": "若忽略 4% 级时基偏差，所有轴承特征频与工频谐波识别都将系统性错位。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、齿轮变速传动族、皮带与耦合器滑差族、多电机双驱协同机组、往复与冲击脉动族、单电机残缺模板族；所需关键台账：向 CMS 厂商确认硬件真实采样时钟并修复导出脚本 Schema。",
+        "excitation_and_path": "采集导出时基漂移或量纲缺失（数据质量前置拦截）在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_DATA_TIMEBASE_UNIT_CORRUPTION_RULE",
+            "desc": "触发对应规则链（R0_FORMAT_TIMEBASE_AUDIT）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_DATA_TIMEBASE_UNIT_CORRUPTION_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：若忽略 4% 级时基偏差，所有轴承特征频与工频谐波识别都将系统性错位。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：采用 Layer 1 物理锚点自校准采样率继续试算，并在报告显著位置标注时基校准告警。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_MAGNETIC_COUPLING_SLIP",
+      "name_zh": "磁力耦合器/液力耦合器退磁滑差或隔离套擦碰",
+      "category": "传动系统",
+      "applicable_families": [
+        "直联旋转流体机械族",
+        "皮带与耦合器滑差族"
+      ],
+      "trigger_rules": [
+        "R2_DUAL_LF_NON_INTEGER_PEAKS",
+        "R4_UHF_SYNC_RUB_OR_LUBE"
+      ],
+      "evidence_checklist": [
+        "磁力泵/耦合器驱动端与从动端出现非同步滑差频率或局部高温摩擦冲击"
+      ],
+      "required_supplements": [
+        "隔离套温度、介质流量及泵体干运转保护记录"
+      ],
+      "field_inspection_actions": [
+        "严防空转干磨，检查滑动轴承磨损与磁缸退磁温升"
+      ],
+      "anti_false_positive_notes": "仅适用于磁力泵或带液力/磁力耦合器设备。",
+      "mechanism_template": {
+        "applicable_scope": "适用于 直联旋转流体机械族、皮带与耦合器滑差族；所需关键台账：隔离套温度、介质流量及泵体干运转保护记录。",
+        "excitation_and_path": "磁力耦合器/液力耦合器退磁滑差或隔离套擦碰在对应部件产生特征激励，经轴承座或机壳结构路径传递至监测测点（单测点数据须结合跨测点幅值分布区分激励源与传递路径）。",
+        "expected_signatures": [
+          {
+            "id": "EXP_HYP_MAGNETIC_COUPLING_SLIP_RULE",
+            "desc": "触发对应规则链（R2_DUAL_LF_NON_INTEGER_PEAKS, R4_UHF_SYNC_RUB_OR_LUBE）并满足频带/方向特征",
+            "check_key": "rule_matched"
+          },
+          {
+            "id": "EXP_HYP_MAGNETIC_COUPLING_SLIP_FIELD",
+            "desc": "跨工况或多测点复核与本机理物理预期一致",
+            "check_key": "field_corroborated"
+          }
+        ],
+        "competing_hypotheses": [
+          "反误报边界参考：仅适用于磁力泵或带液力/磁力耦合器设备。"
+        ],
+        "discrimination_tests": "按同工况在线复核动作执行：严防空转干磨，检查滑动轴承磨损与磁缸退磁温升。",
+        "priority_change_criteria": "若在线复测与台账核对结果吻合预期特征，则提升机理支持等级；若出现反证或可由其他独立证据解释，则降低优先级。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BEARING_OUTER_OR_EDM",
+      "name_zh": "滚动轴承外圈损伤／电蚀（竞争待辨）",
+      "category": "高频机械冲击",
+      "applicable_families": [
+        "单电机残缺模板族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "皮带与耦合器滑差族",
+        "直联旋转流体机械族",
+        "齿轮变速传动族"
+      ],
+      "trigger_rules": [
+        "R9_DEVELOPED_ENVELOPE_PERIODICITY"
+      ],
+      "evidence_checklist": [
+        "高频能量、包络谐波簇和周期自相关",
+        "按测点确认滚动轴承、厂商 BPFO 与实时电频"
+      ],
+      "required_supplements": [
+        "高频能量、包络谐波簇和周期自相关",
+        "按测点确认滚动轴承、厂商 BPFO 与实时电频"
+      ],
+      "field_inspection_actions": [
+        "核对该测点轴承形式、型号、厂家 BPFO 与实测轴转速",
+        "同步对比轴承座温度、高频 RMS 与包络阶次"
+      ],
+      "anti_false_positive_notes": "只给出可复核候选。未核实轴承类型、轴系与同工况前，保留竞争解释。",
+      "mechanism_template": {
+        "applicable_scope": "已确认或疑似滚动轴承支承的旋转测点，适用电机、泵风机、齿轮箱、传动轴等。",
+        "excitation_and_path": "周期性接触刚度变化激发轴承座与端盖的高频响应，分布式损伤时相邻响应可能重叠。",
+        "expected_signatures": [
+          {
+            "id": "HYP_BEARING_OUTER_OR_EDM_signal",
+            "desc": "高频能量、包络谐波簇和周期自相关",
+            "check_key": "rule_matched"
+          }
+        ],
+        "competing_hypotheses": [
+          "VFD 电频与 PWM 调制",
+          "齿轮／螺杆啮合与工艺周期冲击"
+        ],
+        "discrimination_tests": "高频能量、包络谐波簇和周期自相关；按测点确认滚动轴承、厂商 BPFO 与实时电频",
+        "priority_change_criteria": "用独立台账、变速追踪或现场复测改变候选顺位，记录反证。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BEARING_OUTER_RACE",
+      "name_zh": "滚动轴承外圈特征频吻合",
+      "category": "轴承运动学",
+      "applicable_families": [
+        "单电机残缺模板族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "皮带与耦合器滑差族",
+        "直联旋转流体机械族",
+        "齿轮变速传动族"
+      ],
+      "trigger_rules": [
+        "R9_BPFO_GEOMETRY_MATCH"
+      ],
+      "evidence_checklist": [
+        "BPFO 理论值与包络基频在 ±1.5% 内吻合",
+        "跨转速复测特征阶次，现场检修结果闭环"
+      ],
+      "required_supplements": [
+        "BPFO 理论值与包络基频在 ±1.5% 内吻合",
+        "跨转速复测特征阶次，现场检修结果闭环"
+      ],
+      "field_inspection_actions": [
+        "在稳定转速下复测目标轴 BPFO 与倍频"
+      ],
+      "anti_false_positive_notes": "只给出可复核候选。未核实轴承类型、轴系与同工况前，保留竞争解释。",
+      "mechanism_template": {
+        "applicable_scope": "具可追溯厂家 BPFO 或完整轴承几何，且已测得该轴实测转速的滚动轴承测点。",
+        "excitation_and_path": "滚动体跨越外圈局部缺陷，在特征间隔内激发重复冲击。",
+        "expected_signatures": [
+          {
+            "id": "HYP_BEARING_OUTER_RACE_signal",
+            "desc": "BPFO 理论值与包络基频在 ±1.5% 内吻合",
+            "check_key": "rule_matched"
+          }
+        ],
+        "competing_hypotheses": [
+          "与 BPFO 偶合的电磁阶次",
+          "异轴传振"
+        ],
+        "discrimination_tests": "BPFO 理论值与包络基频在 ±1.5% 内吻合；跨转速复测特征阶次，现场检修结果闭环",
+        "priority_change_criteria": "用独立台账、变速追踪或现场复测改变候选顺位，记录反证。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_BEARING_FLUTING_EDM",
+      "name_zh": "轴承电蚀搓衣板纹（现场证据支持）",
+      "category": "电气与机械耦合",
+      "applicable_families": [
+        "单电机残缺模板族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "皮带与耦合器滑差族",
+        "直联旋转流体机械族",
+        "齿轮变速传动族"
+      ],
+      "trigger_rules": [
+        "R9_EDM_FIELD_EVIDENCE"
+      ],
+      "evidence_checklist": [
+        "查证独立电蚀证据",
+        "对比接地通路与轴承座包络"
+      ],
+      "required_supplements": [
+        "查证独立电蚀证据",
+        "对比接地通路与轴承座包络"
+      ],
+      "field_inspection_actions": [
+        "由电气人员核验轴接地状态及已有轴电流记录"
+      ],
+      "anti_false_positive_notes": "只给出可复核候选。未核实轴承类型、轴系与同工况前，保留竞争解释。",
+      "mechanism_template": {
+        "applicable_scope": "滚动轴承存在现场轴电压、电流或电蚀纹独立检查记录。",
+        "excitation_and_path": "轴承电流可能在油膜击穿时留下点蚀，重复放电可形成滚道波纹并增强共振带能量。",
+        "expected_signatures": [
+          {
+            "id": "HYP_BEARING_FLUTING_EDM_signal",
+            "desc": "查证独立电蚀证据",
+            "check_key": "rule_matched"
+          }
+        ],
+        "competing_hypotheses": [
+          "普通机械剥落",
+          "润滑不足及外部电磁调制"
+        ],
+        "discrimination_tests": "查证独立电蚀证据；对比接地通路与轴承座包络",
+        "priority_change_criteria": "用独立台账、变速追踪或现场复测改变候选顺位，记录反证。"
+      }
+    },
+    {
+      "hypothesis_id": "HYP_VFD_2FL_EM_ECCENTRICITY",
+      "name_zh": "4 极变频电机 2fL／动态气隙偏心",
+      "category": "电磁竞争机理",
+      "applicable_families": [
+        "单电机残缺模板族",
+        "多电机双驱协同机组",
+        "往复与冲击脉动族",
+        "皮带与耦合器滑差族",
+        "直联旋转流体机械族",
+        "齿轮变速传动族"
+      ],
+      "trigger_rules": [
+        "R9_4POLE_2FL_COMPETITION"
+      ],
+      "evidence_checklist": [
+        "在同一工况对比 VFD 输出电频 2fL 与包络基频",
+        "对照许可停机记录与实测转速"
+      ],
+      "required_supplements": [
+        "在同一工况对比 VFD 输出电频 2fL 与包络基频",
+        "对照许可停机记录与实测转速"
+      ],
+      "field_inspection_actions": [
+        "核对铭牌极数与变频器输出电频，核查同窗包络对应关系"
+      ],
+      "anti_false_positive_notes": "只给出可复核候选。未核实轴承类型、轴系与同工况前，保留竞争解释。",
+      "mechanism_template": {
+        "applicable_scope": "变频电机侧测点，疑似或已确认 4 极电机且存在约 4X 包络阶次。",
+        "excitation_and_path": "电磁力随定子供电频率变化，气隙偏心可调制电磁力并激发结构响应。",
+        "expected_signatures": [
+          {
+            "id": "HYP_VFD_2FL_EM_ECCENTRICITY_signal",
+            "desc": "在同一工况对比 VFD 输出电频 2fL 与包络基频",
+            "check_key": "rule_matched"
+          }
+        ],
+        "competing_hypotheses": [
+          "滚动轴承外圈损伤",
+          "滚道电蚀与机械冲击"
+        ],
+        "discrimination_tests": "在同一工况对比 VFD 输出电频 2fL 与包络基频；对照许可停机记录与实测转速",
+        "priority_change_criteria": "用独立台账、变速追踪或现场复测改变候选顺位，记录反证。"
+      }
+    }
+  ],
+  "version": "3.6",
+  "evidence_version": "4.0"
+}
