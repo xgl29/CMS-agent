@@ -1,0 +1,980 @@
+{
+  "templates": [
+    {
+      "template_id": 1,
+      "raw_type": "中开泵",
+      "normalized_type": "中开泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 2,
+      "raw_type": "其它运转设备",
+      "normalized_type": "其它运转设备",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 3,
+      "raw_type": "冷冻机",
+      "normalized_type": "冷冻机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 4,
+      "raw_type": "冷冻机（螺杆）",
+      "normalized_type": "冷冻机（螺杆）",
+      "family": "直联旋转流体机械族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 5,
+      "raw_type": "减速机",
+      "normalized_type": "减速机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 6,
+      "raw_type": "切碎机",
+      "normalized_type": "切碎机",
+      "family": "齿轮变速传动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 7,
+      "raw_type": "加压泵",
+      "normalized_type": "加压泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 8,
+      "raw_type": "卧式轴流泵",
+      "normalized_type": "卧式轴流泵",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 9,
+      "raw_type": "卧式轴流泵（泵联轴器端多加测点）",
+      "normalized_type": "卧式轴流泵（泵联轴器端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 10,
+      "raw_type": "双吸泵",
+      "normalized_type": "双吸泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 11,
+      "raw_type": "双支撑风机1",
+      "normalized_type": "双支撑风机1",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 12,
+      "raw_type": "双支撑风机2",
+      "normalized_type": "双支撑风机2",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 13,
+      "raw_type": "双电机管带机",
+      "normalized_type": "双电机管带机",
+      "family": "多电机双驱协同机组",
+      "template_points": 22,
+      "enabled": false
+    },
+    {
+      "template_id": 14,
+      "raw_type": "双级离心式压缩机",
+      "normalized_type": "双级离心式压缩机",
+      "family": "多电机双驱协同机组",
+      "template_points": 12,
+      "enabled": false
+    },
+    {
+      "template_id": 15,
+      "raw_type": "双螺旋锥形混合机",
+      "normalized_type": "双螺旋锥形混合机",
+      "family": "多电机双驱协同机组",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 16,
+      "raw_type": "双锥筒离心机",
+      "normalized_type": "双锥筒离心机",
+      "family": "多电机双驱协同机组",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 17,
+      "raw_type": "回转窑",
+      "normalized_type": "回转窑",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 18,
+      "raw_type": "回转窑（水泥）",
+      "normalized_type": "回转窑（水泥）",
+      "family": "齿轮变速传动族",
+      "template_points": 9,
+      "enabled": false
+    },
+    {
+      "template_id": 19,
+      "raw_type": "堆垛机",
+      "normalized_type": "堆垛机",
+      "family": "多电机双驱协同机组",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 20,
+      "raw_type": "塔台式抽油机",
+      "normalized_type": "塔台式抽油机",
+      "family": "齿轮变速传动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 21,
+      "raw_type": "多级离心泵",
+      "normalized_type": "多级离心泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 22,
+      "raw_type": "多级离心泵（泵联轴器端多加测点）",
+      "normalized_type": "多级离心泵（泵联轴器端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 23,
+      "raw_type": "容积泵",
+      "normalized_type": "容积泵",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 24,
+      "raw_type": "屏蔽泵",
+      "normalized_type": "屏蔽泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 3,
+      "enabled": false
+    },
+    {
+      "template_id": 25,
+      "raw_type": "干燥机",
+      "normalized_type": "干燥机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 26,
+      "raw_type": "强力冷却机",
+      "normalized_type": "强力冷却机",
+      "family": "多电机双驱协同机组",
+      "template_points": 12,
+      "enabled": false
+    },
+    {
+      "template_id": 27,
+      "raw_type": "往复式压缩机",
+      "normalized_type": "往复式压缩机",
+      "family": "往复与冲击脉动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 28,
+      "raw_type": "往复式压缩机（三缸）",
+      "normalized_type": "往复式压缩机（三缸）",
+      "family": "往复与冲击脉动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 29,
+      "raw_type": "往复式压缩机（两缸两列）",
+      "normalized_type": "往复式压缩机（两缸两列）",
+      "family": "往复与冲击脉动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 30,
+      "raw_type": "往复式压缩机（六缸六列）",
+      "normalized_type": "往复式压缩机（六缸六列）",
+      "family": "往复与冲击脉动族",
+      "template_points": 10,
+      "enabled": false
+    },
+    {
+      "template_id": 31,
+      "raw_type": "往复式计量泵",
+      "normalized_type": "往复式计量泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 9,
+      "enabled": false
+    },
+    {
+      "template_id": 32,
+      "raw_type": "悬臂风机",
+      "normalized_type": "悬臂风机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 33,
+      "raw_type": "悬臂风机1",
+      "normalized_type": "悬臂风机1",
+      "family": "直联旋转流体机械族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 34,
+      "raw_type": "悬臂风机（皮带）",
+      "normalized_type": "悬臂风机（皮带）",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 35,
+      "raw_type": "抽油机",
+      "normalized_type": "抽油机",
+      "family": "往复与冲击脉动族",
+      "template_points": 16,
+      "enabled": false
+    },
+    {
+      "template_id": 36,
+      "raw_type": "挤压脱水机",
+      "normalized_type": "挤压脱水机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 37,
+      "raw_type": "搅拌器",
+      "normalized_type": "搅拌器",
+      "family": "齿轮变速传动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 38,
+      "raw_type": "搅拌机",
+      "normalized_type": "搅拌机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 39,
+      "raw_type": "搅拌类",
+      "normalized_type": "搅拌类",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 40,
+      "raw_type": "搅拌釜",
+      "normalized_type": "搅拌釜",
+      "family": "齿轮变速传动族",
+      "template_points": 9,
+      "enabled": false
+    },
+    {
+      "template_id": 41,
+      "raw_type": "斗式提升机",
+      "normalized_type": "斗式提升机",
+      "family": "齿轮变速传动族",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 42,
+      "raw_type": "斗提机",
+      "normalized_type": "斗提机",
+      "family": "多电机双驱协同机组",
+      "template_points": 14,
+      "enabled": false
+    },
+    {
+      "template_id": 43,
+      "raw_type": "斜拉链",
+      "normalized_type": "斜拉链",
+      "family": "齿轮变速传动族",
+      "template_points": 9,
+      "enabled": false
+    },
+    {
+      "template_id": 44,
+      "raw_type": "新氢压缩机",
+      "normalized_type": "新氢压缩机",
+      "family": "往复与冲击脉动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 45,
+      "raw_type": "柱塞泵",
+      "normalized_type": "柱塞泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 46,
+      "raw_type": "柱塞隔膜泵",
+      "normalized_type": "柱塞隔膜泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 47,
+      "raw_type": "氢压机",
+      "normalized_type": "氢压机",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 48,
+      "raw_type": "氢压机（直连）",
+      "normalized_type": "氢压机（直连）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 49,
+      "raw_type": "氯压机",
+      "normalized_type": "氯压机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 50,
+      "raw_type": "水泥管磨",
+      "normalized_type": "水泥管磨",
+      "family": "齿轮变速传动族",
+      "template_points": 10,
+      "enabled": false
+    },
+    {
+      "template_id": 51,
+      "raw_type": "汽轮机",
+      "normalized_type": "汽轮机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 52,
+      "raw_type": "液下泵",
+      "normalized_type": "液下泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 53,
+      "raw_type": "液化气滑片泵",
+      "normalized_type": "液化气滑片泵",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 54,
+      "raw_type": "混合器",
+      "normalized_type": "混合器",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 55,
+      "raw_type": "滑片容积泵",
+      "normalized_type": "滑片容积泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 56,
+      "raw_type": "潜水推流器",
+      "normalized_type": "潜水推流器",
+      "family": "齿轮变速传动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 57,
+      "raw_type": "煤磨（立磨）",
+      "normalized_type": "煤磨（立磨）",
+      "family": "齿轮变速传动族",
+      "template_points": 10,
+      "enabled": false
+    },
+    {
+      "template_id": 58,
+      "raw_type": "爪泵",
+      "normalized_type": "爪泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 59,
+      "raw_type": "球磨机",
+      "normalized_type": "球磨机",
+      "family": "齿轮变速传动族",
+      "template_points": 10,
+      "enabled": false
+    },
+    {
+      "template_id": 60,
+      "raw_type": "电机与变速箱",
+      "normalized_type": "电机与变速箱",
+      "family": "齿轮变速传动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 61,
+      "raw_type": "皮带输送机",
+      "normalized_type": "皮带输送机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 62,
+      "raw_type": "真空机组",
+      "normalized_type": "真空机组",
+      "family": "多电机双驱协同机组",
+      "template_points": 12,
+      "enabled": false
+    },
+    {
+      "template_id": 63,
+      "raw_type": "真空泵",
+      "normalized_type": "真空泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 64,
+      "raw_type": "真空泵（立式）",
+      "normalized_type": "真空泵（立式）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 65,
+      "raw_type": "破碎机",
+      "normalized_type": "破碎机",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 66,
+      "raw_type": "磁力泵",
+      "normalized_type": "磁力泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 3,
+      "enabled": false
+    },
+    {
+      "template_id": 67,
+      "raw_type": "磁力泵（泵联轴器端多加测点）",
+      "normalized_type": "磁力泵（泵联轴器端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 68,
+      "raw_type": "磁力泵（联轴器款）",
+      "normalized_type": "磁力泵（联轴器款）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 69,
+      "raw_type": "磨煤机",
+      "normalized_type": "磨煤机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 70,
+      "raw_type": "离心式分离机",
+      "normalized_type": "离心式分离机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 71,
+      "raw_type": "离心式压缩机",
+      "normalized_type": "离心式压缩机",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 72,
+      "raw_type": "离心式风机",
+      "normalized_type": "离心式风机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 73,
+      "raw_type": "离心机（皮带）",
+      "normalized_type": "离心机（皮带）",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 74,
+      "raw_type": "离心泵",
+      "normalized_type": "离心泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 75,
+      "raw_type": "离心泵（泵联轴器端与叶轮端多加测点）",
+      "normalized_type": "离心泵（泵联轴器端与叶轮端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 76,
+      "raw_type": "离心泵（直连）",
+      "normalized_type": "离心泵（直连）",
+      "family": "直联旋转流体机械族",
+      "template_points": 3,
+      "enabled": false
+    },
+    {
+      "template_id": 77,
+      "raw_type": "立式搅拌泵",
+      "normalized_type": "立式搅拌泵",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 78,
+      "raw_type": "立式磁力泵",
+      "normalized_type": "立式磁力泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 3,
+      "enabled": false
+    },
+    {
+      "template_id": 79,
+      "raw_type": "立式离心机",
+      "normalized_type": "立式离心机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 80,
+      "raw_type": "立式离心泵（带齿轮箱）",
+      "normalized_type": "立式离心泵（带齿轮箱）",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 81,
+      "raw_type": "立式离心泵（直连）",
+      "normalized_type": "立式离心泵（直连）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 82,
+      "raw_type": "立式轴流泵",
+      "normalized_type": "立式轴流泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 3,
+      "enabled": false
+    },
+    {
+      "template_id": 83,
+      "raw_type": "立式轴流泵（泵联轴器端多加测点）",
+      "normalized_type": "立式轴流泵（泵联轴器端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 84,
+      "raw_type": "立式风机",
+      "normalized_type": "立式风机",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 85,
+      "raw_type": "管带机",
+      "normalized_type": "管带机",
+      "family": "齿轮变速传动族",
+      "template_points": 16,
+      "enabled": false
+    },
+    {
+      "template_id": 86,
+      "raw_type": "管链机",
+      "normalized_type": "管链机",
+      "family": "齿轮变速传动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 87,
+      "raw_type": "罗茨泵",
+      "normalized_type": "罗茨泵",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 88,
+      "raw_type": "罗茨风机",
+      "normalized_type": "罗茨风机",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 89,
+      "raw_type": "罗茨风机（风机多加测点）",
+      "normalized_type": "罗茨风机（风机多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 90,
+      "raw_type": "螺旋输送机",
+      "normalized_type": "螺旋输送机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 91,
+      "raw_type": "螺杆压缩机组",
+      "normalized_type": "螺杆压缩机组",
+      "family": "多电机双驱协同机组",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 92,
+      "raw_type": "螺杆压缩机（减配版）",
+      "normalized_type": "螺杆压缩机（减配版）",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 93,
+      "raw_type": "螺杆压缩机（标配版）",
+      "normalized_type": "螺杆压缩机（标配版）",
+      "family": "直联旋转流体机械族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 94,
+      "raw_type": "螺杆式冰机",
+      "normalized_type": "螺杆式冰机",
+      "family": "直联旋转流体机械族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 95,
+      "raw_type": "螺杆式机械过滤器",
+      "normalized_type": "螺杆式机械过滤器",
+      "family": "齿轮变速传动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 96,
+      "raw_type": "螺杆式空压机",
+      "normalized_type": "螺杆式空压机",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 97,
+      "raw_type": "螺杆泵",
+      "normalized_type": "螺杆泵",
+      "family": "直联旋转流体机械族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 98,
+      "raw_type": "角住折弯机电机",
+      "normalized_type": "角柱折弯机电机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 99,
+      "raw_type": "计量泵",
+      "normalized_type": "计量泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 100,
+      "raw_type": "计量泵（双传动箱）",
+      "normalized_type": "计量泵（双传动箱）",
+      "family": "往复与冲击脉动族",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 101,
+      "raw_type": "转炉减速机",
+      "normalized_type": "转炉减速机",
+      "family": "齿轮变速传动族",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 102,
+      "raw_type": "转炉减速机1",
+      "normalized_type": "转炉减速机1",
+      "family": "多电机双驱协同机组",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 103,
+      "raw_type": "轴流泵（皮带）",
+      "normalized_type": "轴流泵（皮带）",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 104,
+      "raw_type": "轴流风机1",
+      "normalized_type": "轴流风机1",
+      "family": "皮带与耦合器滑差族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 105,
+      "raw_type": "轴流风机2",
+      "normalized_type": "轴流风机2",
+      "family": "齿轮变速传动族",
+      "template_points": 4,
+      "enabled": false
+    },
+    {
+      "template_id": 106,
+      "raw_type": "辊压机",
+      "normalized_type": "辊压机",
+      "family": "多电机双驱协同机组",
+      "template_points": 16,
+      "enabled": false
+    },
+    {
+      "template_id": 107,
+      "raw_type": "输送类设备",
+      "normalized_type": "输送类设备",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 108,
+      "raw_type": "连续混捏机",
+      "normalized_type": "连续混捏机",
+      "family": "往复与冲击脉动族",
+      "template_points": 13,
+      "enabled": false
+    },
+    {
+      "template_id": 109,
+      "raw_type": "连续混捏机（电机直连）",
+      "normalized_type": "连续混捏机（电机直连）",
+      "family": "往复与冲击脉动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 110,
+      "raw_type": "透平压缩机",
+      "normalized_type": "透平压缩机",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 111,
+      "raw_type": "隔膜压缩机",
+      "normalized_type": "隔膜压缩机",
+      "family": "单电机残缺模板族",
+      "template_points": 2,
+      "enabled": false
+    },
+    {
+      "template_id": 112,
+      "raw_type": "隔膜式蒸发器",
+      "normalized_type": "隔膜式蒸发器",
+      "family": "往复与冲击脉动族",
+      "template_points": 8,
+      "enabled": false
+    },
+    {
+      "template_id": 113,
+      "raw_type": "隔膜式计量泵",
+      "normalized_type": "隔膜式计量泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 5,
+      "enabled": false
+    },
+    {
+      "template_id": 114,
+      "raw_type": "隔膜泵",
+      "normalized_type": "隔膜泵",
+      "family": "往复与冲击脉动族",
+      "template_points": 1,
+      "enabled": false
+    },
+    {
+      "template_id": 115,
+      "raw_type": "预反应器",
+      "normalized_type": "预反应器",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 116,
+      "raw_type": "高压氨泵",
+      "normalized_type": "高压氨泵",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 117,
+      "raw_type": "高原机",
+      "normalized_type": "高原机",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 118,
+      "raw_type": "高速泵",
+      "normalized_type": "高速泵",
+      "family": "齿轮变速传动族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 119,
+      "raw_type": "高速泵（泵联轴器端与叶轮端多加测点）",
+      "normalized_type": "高速泵（泵联轴器端与叶轮端多加测点）",
+      "family": "直联旋转流体机械族",
+      "template_points": 6,
+      "enabled": false
+    },
+    {
+      "template_id": 120,
+      "raw_type": "鼓风机1",
+      "normalized_type": "鼓风机1",
+      "family": "齿轮变速传动族",
+      "template_points": 7,
+      "enabled": false
+    },
+    {
+      "template_id": 121,
+      "raw_type": "鼓风机2",
+      "normalized_type": "鼓风机2",
+      "family": "齿轮变速传动族",
+      "template_points": 9,
+      "enabled": false
+    },
+    {
+      "template_id": 122,
+      "raw_type": "鼓风机（多测点版—联城特制）",
+      "normalized_type": "鼓风机（多测点版—联城特制）",
+      "family": "齿轮变速传动族",
+      "template_points": 12,
+      "enabled": false
+    }
+  ]
+}

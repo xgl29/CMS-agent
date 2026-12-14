@@ -1,0 +1,69 @@
+{
+  "profile_id": "timken_2ts_8mw_d1500_d1350",
+  "display_name": "8MW 双馈平台 Timken 2TS 分离式主轴承（前 d1500 / 后 d1350）",
+  "equipment_family": "wind_turbine_main_bearing_2ts",
+  "rated_power_mw": 8.0,
+  "speed_range_rpm": [5.0, 17.0],
+  "assembly_preload": {
+    "arrangement": "2TS_separated_tapered_roller",
+    "negative_clearance_mm": [-0.74, -0.30],
+    "notes": "双列分离式单列圆锥滚子轴承预紧装配，负游隙 -0.74~-0.30 mm；游隙转正或预紧丧失将诱发内圈打滑与轴向窜动。"
+  },
+  "bearings": [
+    {
+      "bearing_id": "front",
+      "label": "前轴承 (d1500)",
+      "bore_d_mm": 1500.0,
+      "outer_D_mm": 1965.0,
+      "width_T_mm": 220.0,
+      "roller_count_Z": 56,
+      "contact_angle_deg": 21.8,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null,
+      "geometry_notes": "实测台账：d1500×D1965×T220，Z=56，α≈21.8°；节径与滚子均径未提供时自动按圆锥滚子几何包络估算并标示来源。"
+    },
+    {
+      "bearing_id": "rear",
+      "label": "后轴承 (d1350)",
+      "bore_d_mm": 1350.0,
+      "outer_D_mm": 1740.0,
+      "width_T_mm": 190.0,
+      "roller_count_Z": null,
+      "contact_angle_deg": 21.8,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null,
+      "geometry_notes": "实测台账：d1350×D1740×T190，α≈21.8°；滚子数 Z 待补齐 Timken 图纸参数，未补齐前仍支持空间定位、底噪/滑差监测与波阵面滤除。"
+    }
+  ],
+  "channel_topology": [
+    {"channel_id": "F_12V", "bearing_id": "front", "clock_pos": 12, "direction": "radial_vertical", "is_load_zone": false, "label": "前轴承 12点钟(垂直)"},
+    {"channel_id": "F_12A", "bearing_id": "front", "clock_pos": 12, "direction": "axial", "is_load_zone": false, "label": "前轴承 轴向(12点端面)"},
+    {"channel_id": "F_9H",  "bearing_id": "front", "clock_pos": 9,  "direction": "radial_horizontal", "is_load_zone": false, "label": "前轴承 9点钟(水平)"},
+    {"channel_id": "F_7L",  "bearing_id": "front", "clock_pos": 7,  "direction": "radial_load_zone", "is_load_zone": true,  "label": "前轴承 7点钟(承载区)"},
+    {"channel_id": "R_12V", "bearing_id": "rear",  "clock_pos": 12, "direction": "radial_vertical", "is_load_zone": false, "label": "后轴承 12点钟(垂直)"},
+    {"channel_id": "R_12A", "bearing_id": "rear",  "clock_pos": 12, "direction": "axial", "is_load_zone": false, "label": "后轴承 轴向(12点端面)"},
+    {"channel_id": "R_9H",  "bearing_id": "rear",  "clock_pos": 9,  "direction": "radial_horizontal", "is_load_zone": false, "label": "后轴承 9点钟(水平)"},
+    {"channel_id": "R_7L",  "bearing_id": "rear",  "clock_pos": 7,  "direction": "radial_load_zone", "is_load_zone": true,  "label": "后轴承 7点钟(承载区)"}
+  ],
+  "drivetrain_crosstalk": {
+    "adjacent_bearing_id": "rear",
+    "gearbox_type": "3stage_2planetary_1helical",
+    "stage1_ring_teeth": null,
+    "stage1_planet_count": null,
+    "known_interference_orders": [],
+    "notes": "后轴承紧邻三级齿轮箱一级行星级，补入一级齿圈齿数后自动排除齿轮箱啮合阶次串扰。"
+  },
+  "algorithm_params": {
+    "min_revolutions_required": 5.0,
+    "cot_points_per_rev": 2048,
+    "hf_search_band_hz": [1000.0, 8000.0],
+    "wavefront_sync_window_ms": 2.0,
+    "wavefront_min_channel_ratio": 0.75,
+    "wavefront_spike_sigma": 5.0,
+    "load_zone_dominance_ratio": 1.45,
+    "order_match_tolerance_pct": 2.5,
+    "slip_drift_threshold_pct": -1.2,
+    "rpm_bin_edges": [5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 18.0],
+    "power_bin_edges_mw": [0.0, 1.5, 3.0, 4.5, 6.0, 8.5]
+  }
+}

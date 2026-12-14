@@ -1,0 +1,67 @@
+{
+  "profile_id": "generic_2trb_template",
+  "display_name": "通用分离式/双列圆锥滚子主轴承模板（可迁移至任意机型）",
+  "equipment_family": "wind_turbine_main_bearing_2ts",
+  "rated_power_mw": 5.0,
+  "speed_range_rpm": [4.0, 20.0],
+  "assembly_preload": {
+    "arrangement": "2TRB_tapered_roller",
+    "negative_clearance_mm": [-0.50, -0.15],
+    "notes": "按目标机型装配图填写负游隙或轴向游隙范围；若为正游隙调心滚子轴承，填正值区间即可自动调整预紧丧失规则权重。"
+  },
+  "bearings": [
+    {
+      "bearing_id": "front",
+      "label": "前/定位轴承",
+      "bore_d_mm": 1200.0,
+      "outer_D_mm": 1580.0,
+      "width_T_mm": 180.0,
+      "roller_count_Z": 48,
+      "contact_angle_deg": 20.0,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null
+    },
+    {
+      "bearing_id": "rear",
+      "label": "后/支撑轴承",
+      "bore_d_mm": 1050.0,
+      "outer_D_mm": 1380.0,
+      "width_T_mm": 160.0,
+      "roller_count_Z": 44,
+      "contact_angle_deg": 20.0,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null
+    }
+  ],
+  "channel_topology": [
+    {"channel_id": "F_12V", "bearing_id": "front", "clock_pos": 12, "direction": "radial_vertical", "is_load_zone": false, "label": "前轴承 垂直(非承载区)"},
+    {"channel_id": "F_12A", "bearing_id": "front", "clock_pos": 12, "direction": "axial", "is_load_zone": false, "label": "前轴承 轴向"},
+    {"channel_id": "F_9H",  "bearing_id": "front", "clock_pos": 9,  "direction": "radial_horizontal", "is_load_zone": false, "label": "前轴承 水平"},
+    {"channel_id": "F_7L",  "bearing_id": "front", "clock_pos": 7,  "direction": "radial_load_zone", "is_load_zone": true,  "label": "前轴承 承载区"},
+    {"channel_id": "R_12V", "bearing_id": "rear",  "clock_pos": 12, "direction": "radial_vertical", "is_load_zone": false, "label": "后轴承 垂直(非承载区)"},
+    {"channel_id": "R_12A", "bearing_id": "rear",  "clock_pos": 12, "direction": "axial", "is_load_zone": false, "label": "后轴承 轴向"},
+    {"channel_id": "R_9H",  "bearing_id": "rear",  "clock_pos": 9,  "direction": "radial_horizontal", "is_load_zone": false, "label": "后轴承 水平"},
+    {"channel_id": "R_7L",  "bearing_id": "rear",  "clock_pos": 7,  "direction": "radial_load_zone", "is_load_zone": true,  "label": "后轴承 承载区"}
+  ],
+  "drivetrain_crosstalk": {
+    "adjacent_bearing_id": "rear",
+    "gearbox_type": "planetary_helical",
+    "stage1_ring_teeth": 108,
+    "stage1_planet_count": 3,
+    "known_interference_orders": [108.0],
+    "notes": "按目标机组传动链填写邻近齿轮箱一级啮合阶次；直驱机组将 known_interference_orders 置空。"
+  },
+  "algorithm_params": {
+    "min_revolutions_required": 5.0,
+    "cot_points_per_rev": 2048,
+    "hf_search_band_hz": [1000.0, 8000.0],
+    "wavefront_sync_window_ms": 2.0,
+    "wavefront_min_channel_ratio": 0.75,
+    "wavefront_spike_sigma": 5.0,
+    "load_zone_dominance_ratio": 1.45,
+    "order_match_tolerance_pct": 2.5,
+    "slip_drift_threshold_pct": -1.2,
+    "rpm_bin_edges": [4.0, 7.0, 10.0, 13.0, 16.0, 20.0],
+    "power_bin_edges_mw": [0.0, 1.0, 2.0, 3.0, 4.0, 5.5]
+  }
+}

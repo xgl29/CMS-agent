@@ -1,0 +1,122 @@
+[
+  {
+    "event_id": "DEMO-01",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T08:00:00+08:00",
+    "state": "off",
+    "rpm": null,
+    "rpm_source": null
+  },
+  {
+    "event_id": "DEMO-02",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T08:20:00+08:00",
+    "state": "transient",
+    "rpm": null,
+    "rpm_source": null
+  },
+  {
+    "event_id": "DEMO-03",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T08:40:00+08:00",
+    "state": "steady",
+    "rpm": 2100,
+    "rpm_source": "tachometer",
+    "wave": {
+      "asset_id": "SIM-PUMP-01",
+      "point_id": "MOTOR-DE",
+      "time": "2026-11-01T08:40:00+08:00",
+      "file": "demo_pump.npz",
+      "sha256": "f8ddc049cd69585da88201b13657b7d5321b11626a0ae0535c40798b7e591adc",
+      "fs": 8192,
+      "quality": "validated",
+      "velocity_unit": "mm/s",
+      "acc_unit": "m/s²"
+    },
+    "velocity_band": [
+      5,
+      1000
+    ],
+    "demod_band": [
+      1650,
+      2550
+    ],
+    "bearing_orders": {
+      "BPFO": 3.0,
+      "BPFI": 4.9,
+      "BSF": 2.1,
+      "FTF": 0.4
+    }
+  },
+  {
+    "event_id": "DEMO-04",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T09:00:00+08:00",
+    "state": "steady",
+    "rpm": 2100,
+    "rpm_source": null,
+    "wave": {
+      "asset_id": "SIM-PUMP-01",
+      "point_id": "MOTOR-DE",
+      "time": "2026-11-01T09:00:00+08:00",
+      "file": "demo_pump.npz",
+      "sha256": "f8ddc049cd69585da88201b13657b7d5321b11626a0ae0535c40798b7e591adc",
+      "fs": 8192,
+      "quality": "validated",
+      "velocity_unit": "mm/s",
+      "acc_unit": "m/s²"
+    },
+    "velocity_band": [
+      5,
+      1000
+    ],
+    "demod_band": [
+      1650,
+      2550
+    ],
+    "bearing_orders": {
+      "BPFO": 3.0,
+      "BPFI": 4.9,
+      "BSF": 2.1,
+      "FTF": 0.4
+    }
+  },
+  {
+    "event_id": "DEMO-05",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T09:20:00+08:00",
+    "state": "steady",
+    "rpm": 2100,
+    "rpm_source": "tachometer"
+  },
+  {
+    "event_id": "DEMO-06",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T09:40:00+08:00",
+    "state": "unloaded",
+    "rpm": null,
+    "rpm_source": null
+  },
+  {
+    "event_id": "DEMO-07",
+    "asset_id": "SIM-PUMP-01",
+    "point_id": "MOTOR-DE",
+    "source": "合成演示",
+    "time": "2026-11-01T10:00:00+08:00",
+    "state": "off",
+    "rpm": null,
+    "rpm_source": null
+  }
+]

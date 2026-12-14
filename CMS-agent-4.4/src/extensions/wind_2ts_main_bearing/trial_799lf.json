@@ -1,0 +1,248 @@
+{
+  "profile_id": "goldwind_8mw_2ts_799lf_trial",
+  "display_name": "金风 8 MW · 799LF / 1.1.0 试验",
+  "equipment_family": "wind_turbine_main_bearing_2ts",
+  "rated_power_mw": 8.0,
+  "speed_range_rpm": [
+    5.0,
+    17.0
+  ],
+  "assembly_preload": {
+    "notes": "预紧、游隙与装配记录待核。单窗信号不用于确认预紧衰减。",
+    "negative_clearance_mm": null
+  },
+  "bearings": [
+    {
+      "bearing_id": "front",
+      "label": "前轴承 (d1500)",
+      "bore_d_mm": 1500.0,
+      "outer_D_mm": 1965.0,
+      "width_T_mm": 220.0,
+      "roller_count_Z": 56,
+      "contact_angle_deg": 21.8,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null,
+      "geometry_notes": "试验参考几何，前端滚子数、尺寸与旋转套圈须用本机图纸复核。"
+    },
+    {
+      "bearing_id": "rear",
+      "label": "后轴承 (d1350)",
+      "bore_d_mm": 1350.0,
+      "outer_D_mm": 1740.0,
+      "width_T_mm": 190.0,
+      "roller_count_Z": null,
+      "contact_angle_deg": 21.8,
+      "pitch_diameter_mm": null,
+      "roller_diameter_mm": null,
+      "geometry_notes": "后端滚子数未知，保留独立能量与传动干扰记录。"
+    }
+  ],
+  "channel_topology": [
+    {
+      "channel_id": "F_12V",
+      "bearing_id": "front",
+      "clock_pos": 12,
+      "direction": "radial_vertical",
+      "is_load_zone": false,
+      "label": "前轴承 12点钟(垂直)"
+    },
+    {
+      "channel_id": "F_12A",
+      "bearing_id": "front",
+      "clock_pos": 12,
+      "direction": "axial",
+      "is_load_zone": false,
+      "label": "前轴承 轴向(12点端面)"
+    },
+    {
+      "channel_id": "F_9H",
+      "bearing_id": "front",
+      "clock_pos": 9,
+      "direction": "radial_horizontal",
+      "is_load_zone": false,
+      "label": "前轴承 9点钟(水平)"
+    },
+    {
+      "channel_id": "F_7L",
+      "bearing_id": "front",
+      "clock_pos": 7,
+      "direction": "radial_load_zone",
+      "is_load_zone": true,
+      "label": "前轴承 7点钟(承载区)"
+    },
+    {
+      "channel_id": "R_12V",
+      "bearing_id": "rear",
+      "clock_pos": 12,
+      "direction": "radial_vertical",
+      "is_load_zone": false,
+      "label": "后轴承 12点钟(垂直)"
+    },
+    {
+      "channel_id": "R_12A",
+      "bearing_id": "rear",
+      "clock_pos": 12,
+      "direction": "axial",
+      "is_load_zone": false,
+      "label": "后轴承 轴向(12点端面)"
+    },
+    {
+      "channel_id": "R_9H",
+      "bearing_id": "rear",
+      "clock_pos": 9,
+      "direction": "radial_horizontal",
+      "is_load_zone": false,
+      "label": "后轴承 9点钟(水平)"
+    },
+    {
+      "channel_id": "R_7L",
+      "bearing_id": "rear",
+      "clock_pos": 7,
+      "direction": "radial_load_zone",
+      "is_load_zone": true,
+      "label": "后轴承 7点钟(承载区)"
+    }
+  ],
+  "drivetrain_crosstalk": {
+    "adjacent_bearing_id": "rear",
+    "gearbox_type": "3stage_2planetary_1helical",
+    "stage1_ring_teeth": null,
+    "stage1_planet_count": null,
+    "known_interference_orders": [],
+    "notes": "须核实传动构型与转速关系。单填齿圈齿数不参与定性。"
+  },
+  "plugin_version": "1.1.0",
+  "wiring": {
+    "CH01": "F_12V",
+    "CH02": "F_9H",
+    "CH03": "F_7L",
+    "CH04": "F_12A",
+    "CH05": "R_12V",
+    "CH06": "R_9H",
+    "CH07": "R_7L",
+    "CH08": "R_12A"
+  },
+  "config_version": "799LF-1",
+  "chain_hz": null,
+  "sync": {
+    "verified": false,
+    "clock": null,
+    "max_skew_s": null
+  },
+  "calibration": {
+    "F_12V": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "F_9H": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "F_7L": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "F_12A": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "R_12V": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "R_9H": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "R_7L": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    },
+    "R_12A": {
+      "unit": "m/s²",
+      "mv_g": 500,
+      "serial": null,
+      "calibration_id": null,
+      "verified": false
+    }
+  },
+  "shaft_reference": {
+    "axis_id": "generator",
+    "kind": "pulses",
+    "ppr": null,
+    "ratio": null,
+    "source": null,
+    "clock": null,
+    "quality": null,
+    "direction": null,
+    "missing": null
+  },
+  "sensor": {
+    "name": "799LF",
+    "response_hz": [
+      [
+        0.3,
+        1200,
+        "±5%"
+      ],
+      [
+        0.2,
+        1600,
+        "±10%"
+      ],
+      [
+        0.1,
+        2500,
+        "±3dB"
+      ]
+    ],
+    "peak_g": 10,
+    "noise_ug_sqrt_hz": [
+      [
+        0.1,
+        15
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        100,
+        1
+      ]
+    ],
+    "sensitivity_tolerance_pct": 5
+  },
+  "calibration_version": null,
+  "mesh_reference": {
+    "order": null,
+    "source": null,
+    "verified": false
+  },
+  "oem": {}
+}

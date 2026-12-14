@@ -1,0 +1,76 @@
+{
+  "catalog_version": "1.0.0",
+  "plugin_id": "wind_2ts_main_bearing",
+  "hypotheses": [
+    {
+      "id": "HYP_WIND_2TS_ROLLER_MICROSPALL",
+      "name": "圆锥滚子表面微剥落 / 局部剥落",
+      "category": "bearing_surface_fatigue",
+      "physical_mechanism": "滚子表面微点蚀或微剥落在经过承载区时每自转一周分别撞击内/外滚道一次，激发 2×BSF 及其 ±k·FTF 边带调制；早期分布性微剥落峭度常偏低，但承载区高频包络底噪与循环相干度持续抬升。",
+      "key_signatures": [
+        "承载区(7点)高频包络能量显著高于非承载区(12点)与另一列轴承",
+        "角域包络谱或 CSC 锁定 2×BSF 阶次及 ±FTF 边带",
+        "转速-功率二维工况分箱下 HF 底噪 Z-score 持续正向偏离"
+      ],
+      "competing_hypotheses": [
+        "HYP_WIND_2TS_GBX_CROSSTALK",
+        "HYP_WIND_2TS_WAVEFRONT_ARTIFACT",
+        "HYP_WIND_2TS_INNER_RING_CREEP"
+      ]
+    },
+    {
+      "id": "HYP_WIND_2TS_INNER_RING_CREEP",
+      "name": "主轴承内圈打滑 / 微动擦伤",
+      "category": "bearing_kinematic_slip",
+      "physical_mechanism": "在低风速轻载、急变载或 2TS 负游隙预紧力丧失工况下，滚子与内圈滚道或内圈与主轴配合面发生相对滑移，产生宽带高频连续摩擦噪声（自相关平坦），伴随 FTF/BPFI 阶次负滑差漂移、轴向窜动抬升及温升异常。",
+      "key_signatures": [
+        "高频宽带摩擦底噪在轻载/低速或变载段抬升，但包络自相关无显著周期冲击",
+        "实测特征阶次相对理论刚体阶次出现持续负滑差漂移 (<-1.2%)",
+        "12点端面轴向 1X/3P 窜动抬升或前后轴承温差扩大"
+      ],
+      "competing_hypotheses": [
+        "HYP_WIND_2TS_PRELOAD_LOSS",
+        "HYP_WIND_2TS_ROLLER_MICROSPALL"
+      ]
+    },
+    {
+      "id": "HYP_WIND_2TS_PRELOAD_LOSS",
+      "name": "2TS 轴向预紧力丧失 / 负游隙退化",
+      "category": "structural_assembly",
+      "physical_mechanism": "2TS 分离式圆锥滚子轴承依赖负游隙预紧维持刚度与均载；当预紧松弛或轴向锁紧螺母/端盖退化时，轴向 1X 与 3P(叶片通过阶次)幅值同步放大，并诱发滚子打滑与边缘应力集中。",
+      "key_signatures": [
+        "前/后轴承 12点端面轴向低频 1X/3P 相对径向显著抬升",
+        "前/后承载区载荷分配比例在同工况分箱下发生偏移"
+      ],
+      "competing_hypotheses": [
+        "HYP_WIND_2TS_INNER_RING_CREEP"
+      ]
+    },
+    {
+      "id": "HYP_WIND_2TS_GBX_CROSSTALK",
+      "name": "邻近齿轮箱（一级行星级）振动串扰",
+      "category": "external_transmission",
+      "physical_mechanism": "后轴承座紧邻三级齿轮箱输入端，一级行星轮啮合频及其调制边带经主轴与机座传至后轴承测点，易在单点分析中被误判为主轴承故障。",
+      "key_signatures": [
+        "后轴承幅值显著高于前轴承，且不呈现典型 7点承载区>>12点非承载区局部衰减",
+        "主导阶次命中齿轮箱一级行星啮合阶次或已知外部干扰阶次"
+      ],
+      "competing_hypotheses": [
+        "HYP_WIND_2TS_ROLLER_MICROSPALL"
+      ]
+    },
+    {
+      "id": "HYP_WIND_2TS_WAVEFRONT_ARTIFACT",
+      "name": "随机风载冲击 / 结构应力释放波阵面伪影",
+      "category": "transient_artifact",
+      "physical_mechanism": "阵风突载、偏航/变桨制动或大轴承座热应力微滑移释放产生高频宽带应力波，在 8 通道阵列上呈亚毫秒级同步到达、无承载区衰减梯度且无角域周期重复，并非轴承滚动体剥落。",
+      "key_signatures": [
+        "8通道同步触发宽带突发单脉冲（到达时差 <= 2 ms，触发通道占比 >= 75%）",
+        "剔除波阵面窗后，剩余长窗高频能量与包络相干度回落至基线水平"
+      ],
+      "competing_hypotheses": [
+        "HYP_WIND_2TS_ROLLER_MICROSPALL"
+      ]
+    }
+  ]
+}
